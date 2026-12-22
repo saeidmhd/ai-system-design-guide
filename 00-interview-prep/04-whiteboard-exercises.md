@@ -15,7 +15,7 @@
 - [تمرین ۷: جستجوی معنایی در مقیاس بالا](#exercise-7-semantic-search-at-scale)
 - [تمرین ۸: پایپ‌لاین ارزیابی برای یک محصول LLM در محیط عملیاتی](#exercise-8-evaluation-pipeline-for-a-production-llm-product)
 - [تمرین ۹: حافظه و وضعیت برای یک Agent با اجرای طولانی‌مدت](#exercise-9-memory-and-state-for-a-long-running-agent)
-- [تمرین ۱۰: سرویس Batching در استنتاج روی یک GPU منفرد](#exercise-10-inference-batching-service-on-a-single-gpu) ⭐ *جدید*
+- [تمرین ۱۰: سرویس Batching در استنتاج روی یک GPU منفرد](#exercise-10-inference-batching-service-on-a-single-gpu)
 - [نکاتی برای تمرین‌های تخته‌سفید](#tips-for-whiteboard-exercises)
 
 ---
@@ -182,8 +182,8 @@ Multilingual requirement suggests:
 - Model: Cohere Embed 5 (embed-v5.0-pro: 100+ languages, 128K
   context, $0.12/1M text tokens)
 - Alternatives: voyage-4-large ($0.12/1M) or gemini-embedding-2;
-  self-hosted Nemotron 3 Embed 8B (NVIDIA reports #1 on RTEB
-  Multilingual) if text cannot leave the VPC
+  self-hosted Nemotron 3.5 Embed 8B (open weights, text and
+  page images) if text cannot leave the VPC
 - Decide with a bake-off on real Spanish and Mandarin queries,
   not leaderboard averages
 
@@ -329,7 +329,7 @@ QUESTION: {query}
 
 </div>
 
-در اینجا از پارامتر `temperature` استفاده نمی‌شود: نسخه `2026-10-21` در API کلود برای هرگونه پارامتر نمونه‌برداری در تمام مدل‌ها خطای 400 برمی‌گرداند (حتی روی مقدار پیش‌فرض آن)، و GPT-6 Astra نیز آن‌ها را نمی‌پذیرد. مستندسازی پاسخ بر پایه پرامپت، بازیابی دقیق و بررسی ارجاعات حاصل می‌شود، نه تنظیمات نمونه‌برداری.
+در اینجا از پارامتر `temperature` استفاده نمی‌شود: نسخه `2026-10-21` در API کلود برای هرگونه پارامتر نمونه‌برداری در تمام مدل‌ها خطای 400 برمی‌گرداند (حتی روی مقدار پیش‌فرض آن)، و مدل‌های GPT-6.2 و جدیدتر نیز آن‌ها را نمی‌پذیرند. مستندسازی پاسخ بر پایه پرامپت، بازیابی دقیق و بررسی ارجاعات حاصل می‌شود، نه تنظیمات نمونه‌برداری.
 
 #### مقیاس‌پذیری و پایداری (Scaling and Reliability)
 
@@ -597,9 +597,10 @@ review_types = [
 <div dir="ltr">
 
 ```
-Primary: Claude Sonnet 5.5 or GPT-6.1 Sol (both $2/$10 per 1M);
+Primary: GPT-6.2 Sol or Claude Sonnet 5.5 (both $2/$10 per 1M);
   pick with a bake-off on a few hundred past PRs whose real
-  review outcomes you know
+  review outcomes you know, and compare cost per review at the
+  effort you will run, not list price
 Escalation: Claude Opus 5.5 ($4/$20) for large or
   security-sensitive diffs
 Fallback: the other vendor's mid-tier model, with its own
@@ -616,6 +617,10 @@ and ~2K output tokens per PR, $2/$10 model):
 Levers: cache repository conventions and shared files as a
 prefix, skip generated and vendored files, set effort per route
 (thinking tokens bill as output), escalate selectively.
+Sanity check: GitHub's own average estimates for Copilot code
+review (December 2026) are $0.25 (Lite), $1.50 (Balanced) and $10
+(Max) per review, so an agentic reviewer that explores the repo
+costs far more than this single-pass $0.08.
 ```
 
 </div>
@@ -727,7 +732,7 @@ parsing API such as Cohere parse-v5.0 at $1.50 per 1,000 pages)
 - Fast and cheap
 - Returns confidence scores
 
-Tier 2: Vision LLM (Claude Opus 5.5, GPT-6.1 Sol, Gemini 3.8 Flash)
+Tier 2: Vision LLM (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen)
 - Fallback for complex layouts
 - Better for unstructured text
 - More expensive
@@ -793,8 +798,12 @@ HIPAA/SOC2 requirements:
 - Access controls with MFA
 - Model-provider retention checked per model, not per vendor:
   Claude Opus 5.5 and Sonnet 5.5 are available with zero data
-  retention, while Fable 5.1 requires 30-day retention unless
-  Anthropic expressly authorizes ZDR
+  retention, while Fable 5.2 requires 30-day retention. Its ZDR
+  route, Enterprise Frontier Safeguards (beta since November 23,
+  2026), is not HIPAA eligible and is closed to organizations with
+  a BAA, so never send PHI through it. If your policy demands zero
+  retention for PHI, that rules out Fable; otherwise confirm what
+  your BAA covers before sending PHI to any model
 ```
 
 </div>
@@ -1234,7 +1243,7 @@ Refresh: quarterly, sampled from recent traffic; archive old sets
 **۲. طراحی امتیازدهی (Scoring):**
 
 - استفاده از تایید/رد دودویی (Binary pass/fail) برای هر بعد کیفی (وفاداری، جامعیت، لحن، ایمنی)، نه مقیاس‌های ۱ تا ۵. تصمیمات باینری قابل تکرار هستند؛ مقیاس‌های لیکرت دچار لغزش و بی‌ثباتی می‌شوند.
-- استفاده از LLM-as-judge برای مقیاس‌پذیری: یک مدل ارزان‌قیمت (GPT-6 Luna، Gemini 3.8 Flash، Claude Haiku 5.5) همراه با یک شیوه‌نامه ارزیابی و مثال‌های لنگری (Few-shot anchors) برای هر بعد. از آنجا که ابعاد دودویی هستند، یک مدل تصمیم‌گیری (مانند Decisions API شرکت OpenAI؛ بخش [مدل‌های تصمیم‌گیری](../RESEARCH-RADAR.md#16-decision-models-typed-answers-with-probabilities) را ببینید) گزینه‌ای ارزان‌تر برای سناریوهای شفاف است. این مدل توضیحی نمی‌دهد و احتمالات آن مانند هر قاضی دیگری باید با نمونه انسانی کالیبره شود.
+- استفاده از LLM-as-judge برای مقیاس‌پذیری: یک مدل ارزان‌قیمت (GPT-6 Luna، Gemini 3.8 Flash، Claude Haiku 5.5) همراه با یک شیوه‌نامه ارزیابی و مثال‌های لنگری (Few-shot anchors) برای هر بعد. از آنجا که ابعاد دودویی هستند، یک مدل تصمیم‌گیری (بخش [مدل‌های تصمیم‌گیری و Decision APIها](../02-model-landscape/05-decision-models-and-decision-apis.md) را ببینید) گزینه‌ای ارزان‌تر است در مواردی که بتواند پاسخ را با یک مرجع، یک بخش منبع، یا یک مورد صریح از چک‌لیست تطبیق دهد. در مواردی که قاضی باید خودش درستی پاسخ را استنتاج کند، از یک قاضی استدلال‌گر استفاده کنید: در یک پیش‌انتشار دسامبر ۲۰۲۶ (arXiv 2612.12159)، رابط Decisions API شرکت OpenAI تنها ۶۲.۷٪ از پاسخ‌های غلط را رد کرد در حالی که مدل GPT-6 Luna با استدلال ۹۳.۷٪ آن‌ها را رد کرد. مدل‌های تصمیم‌گیری توضیحی ارائه نمی‌دهند، بنابراین آستانه‌ها را برای هر پرسش روی نمونه بررسی‌شده توسط انسان تنظیم (fit) کنید.
 - کالیبراسیون قاضی: بررسی ماهانه نرخ توافق با نمونه بررسی‌شده توسط انسان. نرخ توافق قاضی و انسان خودش یک متریک در داشبورد است؛ زیر ۸۵٪ توافق، ابتدا پرامپت قاضی اصلاح می‌شود و سپس نتیجه‌گیری محصولی صورت می‌گیرد.
 
 **۳. گیت‌های کنترلی CI/CD:**
@@ -1281,7 +1290,7 @@ dominant cost and it is what keeps the judge honest.
 
 **۶. ابزارها و قابلیت حمل (Portability):**
 
-مجموعه‌های داده، شیوه‌نامه‌ها، پرامپت‌های قاضی و آستانه‌های گیت را در مخزن اختصاصی خود نگه دارید و با پلتفرم‌های هاست‌شده ارزیابی به عنوان ابزارهای اجرای قابل تعویض برخورد کنید. سرویس ارزیابی ابری OpenAI در ۳۰ نوامبر ۲۰۲۶ خاموش می‌شود (و کاربران را به Promptfoo هدایت می‌کند)، و سرویس ابری LangSmith لاگ‌ها را حداکثر ۱۸۰ روز نگه می‌دارد. برای ثبت روندهای چندفصلی به یک پایگاه داده تحت کنترل خودتان نیاز دارید.
+مجموعه‌های داده، شیوه‌نامه‌ها، پرامپت‌های قاضی و آستانه‌های گیت را در مخزن اختصاصی خود نگه دارید و با پلتفرم‌های هاست‌شده ارزیابی به عنوان ابزارهای اجرای قابل تعویض برخورد کنید. سرویس ارزیابی ابری OpenAI در ۳۰ نوامبر ۲۰۲۶ خاموش شد (شرکت OpenAI کاربران را به Promptfoo هدایت می‌کند که اکنون بخشی از OpenAI است و همچنان با مجوز MIT عرضه می‌شود)، و سرویس ابری LangSmith از ۱۴ سپتامبر ۲۰۲۶ لاگ‌های با نگهداری طولانی را حداکثر ۱۸۰ روز نگه می‌دارد. برای ثبت روندهای چندفصلی به یک پایگاه داده تحت کنترل خودتان نیاز دارید.
 
 ### ویژگی‌های متمایزکننده داوطلبان برتر
 
@@ -1338,7 +1347,7 @@ dominant cost and it is what keeps the judge honest.
 </div>
 
 **۱. درون جلسه (سطح L1): مهندسی کانتکست، نه ذخیره‌سازی.**
-فشرده‌سازی در یک آستانه مشخص پنجره (خلاصه‌سازی تاریخچه، حفظ خروجی‌های مهم اخیر)، بارگذاری در لحظه اسناد حجیم با ارجاع به آن‌ها، و یادداشت‌های ساختاریافته که Agent پس از فشرده‌سازی مجدداً می‌خواند. جلسه‌ای که ساعت‌ها طول می‌کشد هرگز کل متن گفتگو را در کانتکست نگه نمی‌دارد.
+فشرده‌سازی در یک آستانه مشخص پنجره (خلاصه‌سازی تاریخچه، حفظ خروجی‌های مهم اخیر)، بارگذاری در لحظه اسناد حجیم با ارجاع به آن‌ها، و یادداشت‌های ساختاریافته که Agent پس از فشرده‌سازی مجدداً می‌خواند. جلسه‌ای که ساعت‌ها طول می‌کشد هرگز کل متن گفتگو را در کانتکست نگه نمی‌دارد. هنگام فشرده‌سازی به قوانین ارائه‌دهنده توجه کنید: در مدل‌های GPT-6.2 و جدیدتر، بازنویسی آیتم‌های قبلی علاوه بر ابطال کش، استدلال مدل را نیز حذف می‌کند؛ بنابراین خلاصه سفارشی خود را در انتهای کانتکست قرار دهید یا از مکانیزم فشرده‌سازی خود ارائه‌دهنده استفاده کنید. برای ابزارهایی که فراتر از یک نوبت گفتگو طول می‌کشند، بخش [ایجنت‌های طولانی‌مدت و ناهمگام](../07-agentic-systems/13-long-running-and-async-agents.md) را ببینید.
 
 **۲. مسیر نوشتن در حافظه (بخش دشوار مسئله):**
 <div dir="ltr">
@@ -1515,7 +1524,7 @@ Average context 8K tokens → ~50 sequences fit: memory binds first
 - صف را محدود کرده و رفتار سیستم تحت بار شدید را شرح می‌دهند.
 - گزارش عملکرد را بر مبنای Goodput در یک SLO معین ارائه می‌دهند، نه حداکثر توان اسمی خام.
 - بیان می‌کنند که در محیط عملیاتی از vLLM یا SGLang استفاده خواهند کرد و نشان می‌دهند عملکرد درونی این موتورها را می‌فهمند.
-- با موتور استنتاج به عنوان یک محیط با سرنوشت مشترک برخورد می‌کنند؛ ورودی‌ها باید قبل از رسیدن به GPU اعتبارسنجی شوند (یک درخواست مخرب به اندپوینت embedding در vLLM موتور را تا ریستارت کرش می‌داد؛ آسیب‌پذیری CVE-2026-93592). کش اشتراکی پیشوند نیز یک کانال جانبی بین‌مستأجری است، بنابراین از کلیدهای تفکیک‌شده (مانند `cache_salt` در vLLM) استفاده کنید.
+- با موتور استنتاج به عنوان یک محیط با سرنوشت مشترک برخورد می‌کنند؛ ورودی‌ها باید قبل از رسیدن به GPU اعتبارسنجی شوند (یک درخواست احراز هویت‌نشده با شناسه توکن منفی به اندپوینت embedding در vLLM موتور را برای همه کلاینت‌ها تا ریستارت کرش می‌داد؛ آسیب‌پذیری CVE-2026-93592 که در نسخه v0.28.0 برطرف شد). کش اشتراکی پیشوند نیز یک کانال جانبی بین‌مستأجری است، بنابراین کلیدهای کش را برای هر مستأجر نمک‌گذاری (salt) کنید (`cache_salt` در vLLM) و موتور را همواره به‌روز نگه دارید (نسخه v0.30.0 مسیری را که salt را حذف و اوراکل عضویت در کش پیشوند را دوباره باز می‌کرد اصلاح کرد؛ تا ۱۶ دسامبر ۲۰۲۶، کف امنیتی نسخه v0.35.0 است که نخستین اصلاح برای ۳۷ آسیب‌پذیری — عمدتاً از نوع منع سرویس (DoS) — محسوب می‌شود).
 
 ---
 
@@ -1558,7 +1567,7 @@ Average context 8K tokens → ~50 sequences fit: memory binds first
 
 ### تمرین با حضور فردی که زمان را مدیریت کند
 
-تمرین انفرادی به پوشش ضعف‌های دانشی کمک می‌کند؛ اما سرعت بیان، حاشیه‌روی‌ها یا وسواس دفاع از نظر را اصلاح نمی‌کند. حداقل یک تمرین را از ابتدا تا انتها با فردی که نقش مصاحبه‌کننده را بازی می‌کند انجام دهید. اگر به دنبال یک مصاحبه‌کننده باتجربه همراه با بازخورد مکتوب هستید، می‌توانید یک جلسه مصاحبه آزمایشی با Om در [EngineBogie](https://enginebogie.com/u/ombharatiya) یا [Topmate](https://topmate.io/ombharatiya) رزرو کنید.
+تمرین انفرادی به پوشش ضعف‌های دانشی کمک می‌کند؛ اما سرعت بیان، حاشیه‌روی‌ها یا وسواس دفاع از نظر را اصلاح نمی‌کند. حداقل یک تمرین را از ابتدا تا انتها با فردی که نقش مصاحبه‌کننده را بازی می‌کند انجام دهید.
 
 ---
 

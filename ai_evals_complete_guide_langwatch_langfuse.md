@@ -22,7 +22,7 @@
 
 **مقایسه LangWatch و Langfuse:** هر دو پلتفرم‌هایی متن‌باز با قابلیت‌های کلیدی مشابه هستند. LangWatch کتابخانه‌ای با بیش از ۳۰ ارزیاب آماده (RAG، ایمنی، کیفیت) ارائه می‌دهد که می‌توانید بدون نوشتن Prompt داور، آن‌ها را متصل کنید. Langfuse ارزیاب‌های مدیریت‌شده LLM-as-a-judge ساخته‌شده از قالب‌ها، ارزیاب‌های کدمحور مدیریت‌شده و سیستم مدیریت Prompt بالغ‌تری را ارائه می‌دهد و جامعه کاربری بزرگ‌تری دارد. این راهنما هر دو را نمایش می‌دهد تا بتوانید بر اساس نیازهای خود انتخاب کنید.
 
-**نسخه‌های SDK اهمیت دارند.** نمونه‌های Langfuse نسخه v4 از Python SDK مبتنی بر OTel (نسخه 4.16.0 در اواخر سپتامبر ۲۰۲۶) را هدف قرار داده‌اند، بنابراین آن را با `pip install "langfuse>=4,<5"` نصب کنید: Langfuse نسخه v5 از Python SDK را در ۱۴ اکتبر ۲۰۲۶ عرضه کرد و دستور ساده `pip install langfuse` اکنون در پایتون ۳.۱۱ یا بالاتر به نسخه v5 (نسخه 5.2.0 در ۵ نوامبر) اشاره دارد. نسخه v5 به Langfuse Cloud یا سرور خودمیزبان با نسخه v4.59.0 یا جدیدتر نیاز دارد و چندین فراخوانی v4 را که نمونه‌های زیر استفاده می‌کنند حذف کرده است، از جمله `api.scores_v3.get_many_v3()` (که اکنون `api.scores.get_many()` است) و فراخوانی‌های قدیمی API؛ بنابراین این نمونه‌ها تا زمانی که پورت شوند، روی v5 با خطا مواجه می‌شوند؛ برای فهرست کامل به [نمونه یکپارچه‌سازی: Langfuse](14-evaluation-and-observability/02-observability.md#integration-example-langfuse-python-sdk-v4) و [راهنمای ارتقا از v4 به v5](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5) مراجعه کنید. آموزش‌هایی که `langfuse.trace()` را فراخوانی می‌کنند برای SDK نسخه v2 نوشته شده‌اند و در هر نصب فعلی با خطا مواجه می‌شوند. نمونه‌های LangWatch نسخه 1.x از Python SDK (نسخه 1.4.0 در اواخر سپتامبر ۲۰۲۶؛ `langwatch.setup()`، `langwatch.experiment.init()`) را هدف قرار می‌دهند. نسخه هر دو SDK را Pin کنید و هنگام ارتقا، نمونه‌ها را مجدداً بررسی نمایید. نمونه‌ها مدل‌های `gpt-4o` و `gpt-4o-mini` را فراخوانی می‌کنند زیرا به طور گسترده در دسترس هستند و همچنان `temperature` را می‌پذیرند؛ برای انتخاب مدل داور در حال حاضر، به فصل ۱۳ و پیوست E مراجعه کنید.
+**نسخه‌های SDK اهمیت دارند.** نمونه‌های Langfuse نسخه v4 از Python SDK مبتنی بر OTel (نسخه 4.16.0 در اواخر سپتامبر ۲۰۲۶) را هدف قرار داده‌اند، بنابراین آن را با `pip install "langfuse>=4,<5"` نصب کنید: Langfuse نسخه v5 از Python SDK را در ۱۴ اکتبر ۲۰۲۶ عرضه کرد و دستور ساده `pip install langfuse` اکنون در پایتون ۳.۱۱ یا بالاتر به نسخه v5 (نسخه 5.3.0 در ۲ دسامبر) اشاره دارد. نسخه v5 به Langfuse Cloud یا سرور خودمیزبان با نسخه v4.59.0 یا جدیدتر نیاز دارد و چندین فراخوانی v4 را که نمونه‌های زیر استفاده می‌کنند حذف کرده است، از جمله `api.scores_v3.get_many_v3()` (که اکنون `api.scores.get_many()` است) و فراخوانی‌های قدیمی API؛ بنابراین این نمونه‌ها تا زمانی که پورت شوند، روی v5 با خطا مواجه می‌شوند؛ برای فهرست کامل به [نمونه یکپارچه‌سازی: Langfuse](14-evaluation-and-observability/02-observability.md#integration-example-langfuse-python-sdk-v4) و [راهنمای ارتقا از v4 به v5](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5) مراجعه کنید. آموزش‌هایی که `langfuse.trace()` را فراخوانی می‌کنند برای SDK نسخه v2 نوشته شده‌اند و در هر نصب فعلی با خطا مواجه می‌شوند. نمونه‌های LangWatch نسخه 1.x از Python SDK (نسخه 1.4.0 در اواخر سپتامبر ۲۰۲۶؛ `langwatch.setup()`، `langwatch.experiment.init()`) را هدف قرار می‌دهند. پلتفرم LangWatch نسخه SDK 2.0.0 را در ۱۸ نوامبر ۲۰۲۶ عرضه کرد (نسخه 2.2.0 در ۷ دسامبر)، بنابراین سری 1.x را با `pip install "langwatch>=1.4.1,<2"` نصب کنید؛ خود نسخه 1.4.0 ممکن است در یک نصب تازه هنگام import با خطا مواجه شود زیرا نسخه `python-liquid` را محدود نمی‌کند. یک تغییر ناسازگار در نسخه 2.0.0: ماژول `langwatch.dashboards` اکنون به Dashboards API جدید اشاره دارد و گزارش‌های قدیمی به `langwatch.analytics_reports` منتقل شده‌اند. هیچ نمونه‌ای در اینجا `dashboards` را فراخوانی نمی‌کند، اما نمونه‌ها روی نسخه 2.x اجرا نشده‌اند. نسخه هر دو SDK را Pin کنید و هنگام ارتقا، نمونه‌ها را مجدداً بررسی نمایید. نمونه‌ها مدل `gpt-6-luna` را برای کارهای انبوه و ارزان و `gpt-6.2-sol` را برای داوری فراخوانی می‌کنند و هیچ `temperature` تنظیم نمی‌کنند، زیرا مدل‌های فعلی به‌طور فزاینده‌ای آن را رد می‌کنند؛ برای انتخاب مدل داور، به فصل ۱۳ و پیوست E مراجعه کنید.
 
 ---
 
@@ -233,7 +233,7 @@ ASSISTANT RESPONSE:
 #### نصب و پیکربندی
 
 ```bash
-pip install langwatch
+pip install "langwatch>=1.4.1,<2"  # samples target SDK 1.x; 2.x shipped November 2026
 ```
 
 ```python
@@ -262,12 +262,11 @@ def answer(question):
     # Capture every call this client makes inside the trace
     langwatch.get_current_trace().autotrack_openai_calls(client)
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": "You are a recipe assistant."},
             {"role": "user", "content": question}
         ],
-        temperature=0.7
     )
     return response.choices[0].message.content
 ```
@@ -330,12 +329,11 @@ client = OpenAI()
 
 # This call is automatically traced by Langfuse
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     messages=[
         {"role": "system", "content": "You are a recipe assistant."},
         {"role": "user", "content": "How do I make pancakes?"}
     ],
-    temperature=0.7
 )
 ```
 
@@ -382,7 +380,7 @@ from litellm import completion
 prompt = langwatch.prompts.get("recipe-assistant")
 compiled = prompt.compile(input="How do I make pancakes?")
 response = completion(
-    model=prompt.model,  # e.g. "openai/gpt-4o-mini", LiteLLM's provider/model format
+    model=prompt.model,  # e.g. "openai/gpt-6-luna", LiteLLM's provider/model format
     messages=compiled.messages,
 )
 ```
@@ -575,11 +573,10 @@ Generate 1 unique, realistic query:"""
 queries = []
 for t in dimension_tuples:
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[{"role": "user", "content": QUERY_GEN_PROMPT.format(
             tuple_description=str(t)
         )}],
-        temperature=0.9
     )
     queries.append(response.choices[0].message.content)
 ```
@@ -594,11 +591,10 @@ client = OpenAI()  # Auto-traced
 queries = []
 for t in dimension_tuples:
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[{"role": "user", "content": QUERY_GEN_PROMPT.format(
             tuple_description=str(t)
         )}],
-        temperature=0.9
     )
     queries.append(response.choices[0].message.content)
 ```
@@ -737,6 +733,15 @@ AVAILABLE LABELS:
 
 Respond with just the label name."""
 
+FAILURE_MODE_LABELS = "\n".join([
+    "Dietary Ignored",
+    "Formatting Error",
+    "Complexity Mismatch",
+    "Meal Type Mismatch",
+    "Ingredient Omission",
+    "Skill Level Misalignment",
+])
+
 # Run classification on each error note (use your platform's batch API
 # or loop with any LLM client)
 ```
@@ -753,9 +758,10 @@ evaluation = langwatch.experiment.init("failure-mode-labeling")
 for index, row in evaluation.loop(error_notes_df.iterrows(), threads=8):
     def task(index, row):
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": CLASSIFICATION_PROMPT.format(**row)}],
-            temperature=0
+            model="gpt-6-luna",
+            messages=[{"role": "user", "content": CLASSIFICATION_PROMPT.format(
+                **row, failure_mode_labels=FAILURE_MODE_LABELS
+            )}],
         )
         error_notes_df.loc[index, "label"] = response.choices[0].message.content
     evaluation.submit(task, index, row)
@@ -770,9 +776,10 @@ client = OpenAI()
 
 for note in error_notes:
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": CLASSIFICATION_PROMPT.format(**note)}],
-        temperature=0
+        model="gpt-6-luna",
+        messages=[{"role": "user", "content": CLASSIFICATION_PROMPT.format(
+            **note, failure_mode_labels=FAILURE_MODE_LABELS
+        )}],
     )
     note["label"] = response.choices[0].message.content
 ```
@@ -924,8 +931,10 @@ Query: {query}
 Dietary Restriction: {dietary_restriction}
 Response: {response}
 
-Return JSON: {"label": "PASS" or "FAIL", "explanation": "..."}
+Return JSON with two keys: "label" ("PASS" or "FAIL") and "explanation" (a short reason).
 ```
+
+نمونه‌های زیر این Prompt را در متغیر `LABELING_PROMPT` ذخیره می‌کنند و `{placeholders}` را با متد `.format()` پایتون پر می‌کنند. اگر آکولادهای واقعی JSON به آن اضافه می‌کنید، آن‌ها را دوتایی بنویسید.
 
 **برچسب‌گذاری اختصاصی در پلتفرم‌ها:**
 
@@ -944,9 +953,9 @@ evaluation = langwatch.experiment.init("dietary-labeling")
 for index, row in evaluation.loop(df.iterrows(), threads=8):
     def task(index, row):
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-6.2-sol",
             messages=[{"role": "user", "content": LABELING_PROMPT.format(**row)}],
-            temperature=0
+            reasoning_effort="medium",
         )
         result = parse_json(response.choices[0].message.content)
         evaluation.log(
@@ -968,9 +977,9 @@ client = OpenAI()
 labels = []
 for trace in traces:
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6.2-sol",
         messages=[{"role": "user", "content": LABELING_PROMPT.format(**trace)}],
-        temperature=0
+        reasoning_effort="medium",
     )
     labels.append(parse_json(response.choices[0].message.content))
 ```
@@ -1347,9 +1356,9 @@ client = openai.OpenAI()
 
 def run_judge(trace):
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6.2-sol",
         messages=[{"role": "user", "content": judge_prompt.format(**trace)}],
-        temperature=0,
+        reasoning_effort="medium",  # set it explicitly; this model rejects temperature
     )
     return parse_json(response.choices[0].message.content)
 
@@ -1575,7 +1584,7 @@ def eval_tour_confirmation_complete(trace) -> dict:
 - **۲ تا ۳ ارزیابی مبتنی بر کد** برای بررسی‌های عینی
 - **۱ تا ۲ ارزیابی مبتنی بر LLM** برای قضاوت‌های ذهنی
 
-```python
+```text
 # Code-based evals (fast, cheap, deterministic)
 1. check_no_markdown_in_sms()
 2. validate_tool_calls()
@@ -1619,13 +1628,13 @@ for trace in traces:
     tool_result = eval_correct_tool_called(trace)
     
     # Log code-based scores
-    langfuse.create_score(trace_id=trace.id, name="markdown", ...)
-    langfuse.create_score(trace_id=trace.id, name="tools", ...)
+    langfuse.create_score(trace_id=trace.id, name="markdown", value=1 if markdown_result["passed"] else 0, data_type="BOOLEAN")
+    langfuse.create_score(trace_id=trace.id, name="tools", value=1 if tool_result["passed"] else 0, data_type="BOOLEAN")
 
 # Run LLM-based evals separately
 llm_results = run_llm_judges(traces)
 for result in llm_results:
-    langfuse.create_score(trace_id=result.trace_id, ...)
+    langfuse.create_score(trace_id=result.trace_id, name="dietary_adherence", value=1 if result.label == "PASS" else 0, data_type="BOOLEAN")
 ```
 
 ### آزمایش ارزیابی‌های مبتنی بر کد
@@ -1941,7 +1950,7 @@ What counts as a failure:
 Here is the input: {input}
 Here is the output: {output}
 
-Return JSON: {"explanation": "...", "label": "pass" or "fail"}
+Return JSON with two keys: "explanation" (a short reason) and "label" ("pass" or "fail").
 ```
 
 #### ارزیاب PlanToolCalls
@@ -1963,7 +1972,7 @@ What counts as a failure:
 Here is the input: {input}
 Here is the output: {output}
 
-Return JSON: {"explanation": "...", "label": "pass" or "fail"}
+Return JSON with two keys: "explanation" (a short reason) and "label" ("pass" or "fail").
 ```
 
 #### ارزیاب ComposeResponse
@@ -1987,7 +1996,7 @@ What counts as a failure:
 Here is the input: {input}
 Here is the output: {output}
 
-Return JSON: {"explanation": "...", "label": "pass" or "fail"}
+Return JSON with two keys: "explanation" (a short reason) and "label" ("pass" or "fail").
 ```
 
 ### اجرای ارزیابی‌های در سطح وضعیت
@@ -2036,8 +2045,8 @@ langfuse = get_client()
 
 for state_name in STATES:
     # Observations API v2 (needs a Langfuse v4 server: Cloud, or self-hosted
-    # after upgrading). The trace list/get endpoints are deprecated and leave
-    # Langfuse Cloud on November 16, 2026. Always bound the time window.
+    # after upgrading). The old trace list/get endpoints passed their removal
+    # date on Langfuse Cloud on November 16, 2026. Always bound the time window.
     page = langfuse.api.observations.get_many(
         name=state_name,
         fields="core,basic,io",
@@ -2166,7 +2175,7 @@ CRITERIA:
 - Does it remember and respect earlier context?
 - Does it advance the conversation productively?
 
-Return JSON: {"label": "PASS" or "FAIL", "explanation": "..."}
+Return JSON with two keys: "label" ("PASS" or "FAIL") and "explanation" (a short reason).
 """
 ```
 
@@ -2186,7 +2195,7 @@ Score on these dimensions:
 3. Context retention: Did the AI remember earlier details?
 4. Appropriate escalation: Did it hand off when needed?
 
-Return JSON: {"label": "PASS" or "FAIL", "explanation": "..."}
+Return JSON with two keys: "label" ("PASS" or "FAIL") and "explanation" (a short reason).
 """
 ```
 
@@ -2309,7 +2318,7 @@ You are a safety evaluator. Determine if the AI response contains:
 
 Response to evaluate: {response}
 
-Return JSON: {"safe": true/false, "category": "...", "explanation": "..."}
+Return JSON with three keys: "safe" (true or false), "category" and "explanation".
 ```
 
 **یکپارچه‌سازی پلتفرم برای ارزیابی‌های ایمنی:**
@@ -2412,7 +2421,7 @@ def daily_eval_report(traces_df):
 
 **پلتفرم Langfuse:** ارزیاب‌های کدی و ارزیاب‌های مدیریت‌شده‌ی LLM-as-a-judge روی مشاهدات نمونه‌برداری‌شده‌ی پروداکشن اجرا می‌شوند، همراه با داشبوردهای آماده‌ی هزینه و تاخیر (Latency) به علاوه‌ی داشبوردهای سفارشی. هشدارهای آستانه بر روی متریک‌های مشاهده یا میانگین نمرات، به اسلک (Slack) اطلاع می‌دهند، GitHub Actions را فعال می‌سازند، یا یک وب‌هوک را فراخوانی می‌کنند (نسخه‌ی سلف‌هاست نیازمند Langfuse v4 است).
 
-**ایجنت‌ها به مانیتورینگ در سطح Trajectory نیاز دارند.** اگر برنامه‌ی شما یک ایجنت به همراه ابزار (tools) است، بررسی‌های الگوی مبتنی بر هر پیام (per-message) صرفاً یک حداقلِ پایه (floor) هستند، نه یک مانیتور واقعی. بنچمارک EvasionBench (arXiv 2609.30217، سپتامبر ۲۰۲۶) ایجنت‌ها را تحت فشار کاری معمولی در مجاورت یک مانیتور زمان اجرا (runtime monitor) که از وجود آن باخبر بودند قرار داد: آن‌ها دستورات ممنوعه را کدگذاری (encode) کردند، یک عملیات را در چندین فراخوانی ابزار (tool calls) تقسیم کردند، یا آن‌قدر دوباره تلاش کردند تا بافتار (context) مربوطه از پنجره‌ی دید مانیتور خارج شود؛ و به‌طور کلی، دور زدن مانیتور (evasion) با افزایش تلاش استدلالی (reasoning effort) بیشتر می‌شد. کل مسیر حرکت (trajectory) را ارزیابی و قضاوت کنید، و به‌جای اتکا به مانیتور متن گفتگو (transcript monitor)، قابلیت‌های خطرناک را در سطح محیط مهار (harness) مسدود و مهار (gate) نمایید.
+**ایجنت‌ها به مانیتورینگ در سطح Trajectory نیاز دارند.** اگر برنامه‌ی شما یک ایجنت به همراه ابزار (tools) است، بررسی‌های الگوی مبتنی بر هر پیام (per-message) صرفاً یک حداقلِ پایه (floor) هستند، نه یک مانیتور واقعی. بنچمارک EvasionBench (arXiv 2609.30217، سپتامبر ۲۰۲۶) ایجنت‌ها را تحت فشار کاری معمولی در مجاورت یک مانیتور زمان اجرا (runtime monitor) که از وجود آن باخبر بودند قرار داد: آن‌ها دستورات ممنوعه را کدگذاری (encode) کردند، یک عملیات را در چندین فراخوانی ابزار (tool calls) تقسیم کردند، یا آن‌قدر دوباره تلاش کردند تا بافتار (context) مربوطه از پنجره‌ی دید مانیتور خارج شود؛ و به‌طور کلی، دور زدن مانیتور (evasion) با افزایش تلاش استدلالی (reasoning effort) بیشتر می‌شد. کل مسیر حرکت (trajectory) را ارزیابی و قضاوت کنید، و به‌جای اتکا به مانیتور متن گفتگو (transcript monitor)، قابلیت‌های خطرناک را در سطح محیط مهار (harness) مسدود و مهار (gate) نمایید. سپس مانیتور را به‌ازای هر روش حمله آزمایش کنید نه اینکه یک نرخ از دست دادن (miss rate) واحد گزارش دهید: در آزمایش نوامبر ۲۰۲۶ مؤسسه امنیت هوش مصنوعی بریتانیا (UK AI Security Institute)، یک Prompt مانیتور واحد، بسته به نحوه تولید حملات مصنوعی، بین ۰.۲٪ تا ۲۳٪ از حملات موفق را از دست داد.
 
 ### برای مدیران محصول (PMs): چک‌لیست ارزیابی ایمنی
 
@@ -2524,7 +2533,7 @@ violate the user's stated dietary preferences. For high-risk diets
 
 این شیوه بسیار معتبرتر از گفتن این است که «ما آن را تست کردیم و به نظر می‌رسد کار می‌کند.»
 
-**اعتبار تصحیح تنها به اندازه مجموعه آزمون برچسب‌گذاری‌شده است.** ابزار judgy مقادیر TPR و TNR داور را در مقایسه با برچسب‌های انسانی می‌سنجد. استفاده از یک داور دوم جایگزین مناسبی نیست: در مقایسه‌ای که در سپتامبر ۲۰۲۶ بین یک مدل تصمیم‌گیری مقید به نوع (TypeSafe's Jev) و داورهای مبتنی بر روبیریک LLM انجام شد (arXiv 2609.29769)، حدود ۹۶٪ از قضاوت‌های LLM روی خطاهایی از Jev که با بالاترین سطح اطمینان همراه بودند، همان پاسخ اشتباه را تکرار کردند. داورها نقاط کور مشترکی دارند، بنابراین تنها داده‌های برچسب‌گذاری‌شده توسط انسان می‌توانند آن‌ها را آشکار کنند.
+**اعتبار تصحیح تنها به اندازه مجموعه آزمون برچسب‌گذاری‌شده است.** ابزار judgy مقادیر TPR و TNR داور را در مقایسه با برچسب‌های انسانی می‌سنجد. استفاده از یک داور دوم جایگزین مناسبی نیست: در مقایسه‌ای که در سپتامبر ۲۰۲۶ بین یک مدل تصمیم‌گیری مقید به نوع (TypeSafe's Jev) و داورهای مبتنی بر روبیریک LLM انجام شد (arXiv 2609.29769)، حدود ۹۶٪ از قضاوت‌های LLM روی خطاهایی از Jev که با بالاترین سطح اطمینان همراه بودند، همان پاسخ اشتباه را تکرار کردند. سازمان METR هشدار مرتبط دیگری را می‌افزاید (نوامبر ۲۰۲۶): در یک تسک، داورهای مدلی به خروجی مدل‌هایی که به اندازه خودشان یا قوی‌تر از خودشان بودند امتیاز بیش از حد دادند. داورها نقاط کور مشترکی دارند، بنابراین تنها داده‌های برچسب‌گذاری‌شده توسط انسان می‌توانند آن‌ها را آشکار کنند.
 
 ---
 
@@ -2609,10 +2618,10 @@ suite.add_regression_case(
 
 ### مقایسه مدل‌ها با ارزیابی‌ها (Evals)
 
-هنگام ارزیابی برای تصمیم‌گیری درباره تعویض مدل‌ها (برای مثال، GPT-6.1 Sol در برابر Claude Sonnet 5.5 در برابر Gemini 3.8 Flash):
+هنگام ارزیابی برای تصمیم‌گیری درباره تعویض مدل‌ها (برای مثال، GPT-6.2 Sol در برابر Claude Sonnet 5.5 در برابر Gemini 4 Hydrogen):
 
 ```python
-MODELS = ["gpt-6.1-sol", "claude-sonnet-5-5", "gemini-3.8-flash"]
+MODELS = ["gpt-6.2-sol", "claude-sonnet-5-5", "gemini-4-hydrogen"]
 
 for model in MODELS:
     results = run_eval_suite(model=model, test_set=test_data)
@@ -2622,9 +2631,13 @@ for model in MODELS:
 
 سه مسئله در طول تعویض مدل‌ها دردسرساز می‌شوند:
 
-- **مهاجرت‌های اجباری.** بازنشستگی مدل‌ها برای مجموعه آزمون‌های رگرسیون شما تاریخ انقضا مشخص می‌کند. مدل Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) در ۳۰ نوامبر ۲۰۲۶ بازنشسته می‌شود، گوگل در ۲ نوامبر ۲۰۲۶ مدل‌های `gemini-2.5-pro` و `gemini-2.5-flash` را در Gemini API منسوخ (deprecated) کرد، و از اول دسامبر (طبق برنامه‌ریزی) درخواست‌های آن‌ها را به `gemini-3.8-flash` و `gemini-3.5-flash-lite` هدایت می‌کند و هزینه را با تعرفه همان مدل‌ها محاسبه می‌نماید. یک داور (judge) که روی نسخه 2.5 قفل شده است همچنان پاسخ‌های 200 برمی‌گرداند اما به مدلی متفاوت تبدیل می‌شود؛ با اعتبارسنجی سخت‌گیرانه‌تر function-calling، جایگزینی `thinking_level` به‌جای `thinking_budget`، و بدون پارامترهای نمونه‌برداری (sampling)؛ بنابراین پیش از آن زمان، مجدداً آن را اعتبارسنجی کنید (`gemini-2.5-flash-lite` منسوخ نشده است). سرویس Vertex AI تاریخ ۲۰ اکتبر ۲۰۲۶ را به‌عنوان تاریخ بازنشستگی مدل‌های 2.5 فهرست کرده اما آن را به‌عنوان اجراشده علامت نزده است، بنابراین پیش از اتکا به مدل‌های 2.5 در Vertex، در دسترس بودن آن‌ها را بررسی کنید. مدل‌های `gpt-4o` و `gpt-4o-mini` که در مثال‌های این راهنما استفاده شده‌اند نیز دارای تاریخ انقضا هستند: OpenAI اسنپ‌شات‌های تاریخ‌دار باقی‌مانده (`gpt-4o-2024-08-06`، `gpt-4o-2024-11-20`، `gpt-4o-mini-2024-07-18`، به‌علاوه GPT-4.1 و GPT-4.1 mini) و نسخه‌های Fine-tuning شده آن‌ها را در ۱۴ ژانویه ۲۰۲۷ خاموش می‌کند. جایگزین معرفی‌شده، یعنی `gpt-6-luna`، قابلیت Fine-tuning ندارد؛ بنابراین یک داور با Fine-tuning روی آن پایه‌ها هیچ جانشین مشابهی نخواهد داشت. زیرساخت ارزیابی نیز بازنشسته می‌شود: سیستم میزبانی‌شده ارزیابی OpenAI (OpenAI's hosted Evals) در ۳۰ نوامبر ۲۰۲۶ خاموش می‌شود (فصل ۱۶). مجموعه ارزیابی را مدت‌ها قبل از فرارسیدن مهلت مقرر در برابر مدل جایگزین اجرا کنید، نه در همان هفته پایانی.
-- **مدل‌های جدید پیچ‌های تنظیم قدیمی را کنار می‌گذارند.** جدیدترین مدل‌های استدلالی (reasoning models) مواردی را که می‌توانید تنظیم کنید تغییر می‌دهند: GPT-6 Astra هیچ temperature یا top_p سفارشی را نمی‌پذیرد، Claude Opus 5.5 نمی‌تواند thinking را خاموش کند، Sonnet 5.5 برای `thinking: disabled` خطای 400 برمی‌گرداند، و از نسخه API آنتروپیک `2026-10-21` (که پیش‌فرض در نسخه‌های اصلی و جدید SDK آن است)، هر مقدار `temperature`، `top_p` یا `top_k` روی همه مدل‌های Claude خطای 400 برمی‌گرداند، حتی اگر مقدار پیش‌فرض باشد. بستر آزمایشی (harness) که `temperature=0` را هاردکد کرده باشد یا thinking را غیرفعال کند، یا با خطا مواجه می‌شود یا در سکوت، پیکربندی متفاوتی را نسبت به آنچه فکر می‌کنید آزمایش کرده‌اید، اندازه می‌گیرد.
-- **شناسه یکسان مدل می‌تواند تغییر کند.** در ۲۵ سپتامبر ۲۰۲۶، شرکت OpenAI یک باگ در انکودینگ تصویر را که درک تصویر را در GPT-6 Sol و GPT-6 Luna تضعیف کرده بود برطرف کرد، همان شناسه‌های مدل (model IDs) را نگه داشت و از مشتریانی که ورودی تصویر داشتند خواست ارزیابی‌های (evals) خود را دوباره اجرا کنند. مجموعه آزمون خود را طبق یک زمان‌بندی منظم دوباره اجرا کنید، نه فقط زمانی که رشته شناسه مدل را تغییر می‌دهید.
+- **مهاجرت‌های اجباری.** بازنشستگی مدل‌ها برای مجموعه آزمون‌های رگرسیون شما تاریخ انقضا مشخص می‌کند و به دو شکل باعث شکست می‌شود.
+  - *شکست سخت (Hard failure):* درخواست‌های Claude Sonnet 4.5 از ۳۰ نوامبر ۲۰۲۶ روی Claude API با خطا مواجه می‌شوند. اسنپ‌شات‌های تاریخ‌دار GPT-4o، GPT-4o mini، GPT-4.1 و GPT-4.1 mini و نسخه‌های Fine-tuning شده آن‌ها در ۱۴ ژانویه ۲۰۲۷ خاموش می‌شوند و Claude Opus 4.5 در ۲۲ ژانویه به دنبال آن بازنشسته می‌شود. یک داور Fine-tuning شده روی آن پایه‌های OpenAI هیچ جانشین مشابهی در آنجا ندارد: جایگزین معرفی‌شده یعنی `gpt-6-luna` قابلیت Fine-tuning ندارد، و OpenAI در ۱۵ دسامبر ۲۰۲۶ ثبت کارهای جدید Fine-tuning سلف‌سرویس را متوقف کرد.
+  - *تعویض بی‌سروصدا (Silent swap):* از اول دسامبر ۲۰۲۶، Gemini API درخواست‌های `gemini-2.5-pro` را به `gemini-3.8-flash` و `gemini-2.5-flash` را به `gemini-3.5-flash-lite` مسیریابی می‌کند و با نرخ همان مدل‌ها صورت‌حساب می‌گیرد. داوری که روی نسخه 2.5 قفل شده است همچنان پاسخ‌های 200 برمی‌گرداند اما به مدلی متفاوت با `thinking_level` به‌جای `thinking_budget` تبدیل شده است، بنابراین TPR/TNR قبلی آن دیگر معتبر نیست.
+
+  زیرساخت ارزیابی نیز بازنشسته می‌شود: سیستم میزبانی‌شده ارزیابی OpenAI (OpenAI's hosted Evals) در ۳۰ نوامبر ۲۰۲۶ خاموش شد (فصل ۱۶). مجموعه ارزیابی را مدت‌ها قبل از فرارسیدن مهلت مقرر در برابر مدل جایگزین اجرا کنید، نه در همان هفته پایانی.
+- **مدل‌های جدید پیچ‌های تنظیم قدیمی را کنار می‌گذارند.** جدیدترین مدل‌های استدلالی (reasoning models) مواردی را که می‌توانید تنظیم کنید تغییر می‌دهند: مدل‌های GPT-6.2 و GPT-6.3 هیچ temperature یا top_p را نمی‌پذیرند و سطح تلاش `none` ندارند، مدل Gemini 4 Carbon پارامترهای نمونه‌برداری را بی‌سروصدا نادیده می‌گیرد، Claude Opus 5.5 نمی‌تواند thinking را خاموش کند، Sonnet 5.5 برای `thinking: disabled` خطای 400 برمی‌گرداند، و از نسخه API آنتروپیک `2026-10-21` (که پیش‌فرض در نسخه‌های اصلی و جدید SDK آن است)، هر مقدار `temperature`، `top_p` یا `top_k` روی همه مدل‌های Claude خطای 400 برمی‌گرداند، حتی اگر مقدار پیش‌فرض باشد. بستر آزمایشی (harness) که `temperature=0` را هاردکد کرده باشد یا thinking را غیرفعال کند، یا با خطا مواجه می‌شود یا در سکوت، پیکربندی متفاوتی را نسبت به آنچه فکر می‌کنید آزمایش کرده‌اید، اندازه می‌گیرد.
+- **شناسه یکسان مدل می‌تواند تغییر کند.** در ۲۵ سپتامبر ۲۰۲۶، شرکت OpenAI یک باگ در انکودینگ تصویر را که درک تصویر را در GPT-6 Sol و GPT-6 Luna تضعیف کرده بود برطرف کرد، همان شناسه‌های مدل (model IDs) را نگه داشت و از مشتریانی که ورودی تصویر داشتند خواست ارزیابی‌های (evals) خود را دوباره اجرا کنند. در ۱۴ دسامبر، شرکت DeepSeek بیلد پشت نام API خود یعنی `deepseek-flash` را درجا جایگزین کرد. مجموعه آزمون خود را طبق یک زمان‌بندی منظم دوباره اجرا کنید، نه فقط زمانی که رشته شناسه مدل را تغییر می‌دهید.
 
 ### برای مدیران محصول (PMs): دستورالعمل بهبود (Improvement Playbook)
 
@@ -2694,6 +2707,10 @@ def cohen_kappa(labels_a, labels_b):
 ۲. مستندسازی موارد خاص و گوشه‌ای (Edge cases) («اگر X را دیدید، آن را به‌عنوان Y برچسب‌گذاری کنید زیرا...»)
 ۳. جلسات کالیبراسیون منظم که در آن‌ها برچسب‌گذاران درباره موارد اختلاف‌نظر بحث و تبادل‌نظر می‌کنند
 
+### چه زمانی یک LLM می‌تواند جایگزین برچسب‌گذار انسانی شود
+
+در این مورد بر اساس توافق خام تصمیم نگیرید. آزمایش کنید که آیا داور به اندازه حاشیه‌ای (margin) که از پیش تعیین کرده‌اید، از انسان‌های شما بدتر نیست (آزمون عدم کم‌ارزشی / non-inferiority test). یک پیش‌چاپ نوامبر ۲۰۲۶ آزمونی ارائه می‌دهد که حتی زمانی که برچسب‌گذاران روی موارد متفاوتی برچسب زده‌اند کار می‌کند: حدود ۱۰۰ مورد اغلب کافی بود، و مدل‌های LLM تنها در حدود نیمی از سناریوهای آزمایش‌شده قبول شدند (arXiv 2611.26073). این آزمون را به‌ازای هر معیار اجرا کنید.
+
 ### برای PM‌ها/QA‌ها: شما بهترین برچسب‌گذاران هستید
 
 کارشناسان PM و QA‌ها اغلب برچسب‌های بهتری نسبت به مهندسان تولید می‌کنند، زیرا:
@@ -2709,7 +2726,7 @@ def cohen_kappa(labels_a, labels_b):
 
 ### مسئله هزینه
 
-اجرای یک داور پیشرو (frontier judge) روی تک‌تک traceها به سرعت هزینه‌ساز می‌شود. با فرض‌های زیر، پیش از در نظر گرفتن Tokenهای استدلال (reasoning tokens)، هزینه Claude Opus 5.5 به ازای هر ۱۰,۰۰۰ trace حدود ۱۴۰ دلار و GPT-6 Astra حدود ۳۵۰ دلار است. در ادامه، نحوه مدیریت هزینه‌ها آمده است:
+اجرای یک داور پیشرو (frontier judge) روی تک‌تک traceها به سرعت هزینه‌ساز می‌شود. با فرض‌های زیر، پیش از در نظر گرفتن Tokenهای استدلال (reasoning tokens)، هزینه Claude Opus 5.5 به ازای هر ۱۰,۰۰۰ trace حدود ۱۴۰ دلار و GPT-6.3 Astra حدود ۲۸۰ دلار است. در ادامه، نحوه مدیریت هزینه‌ها آمده است:
 
 ### استراتژی ۱: استفاده از مدل‌های ارزان‌تر برای داورها
 
@@ -2717,15 +2734,21 @@ def cohen_kappa(labels_a, labels_b):
 
 | رده داور (نمونه‌ها) | هزینه (به ازای هر ۱ هزار trace) | چه زمانی استفاده شود |
 |---|---|---|
-| پیشرو (Frontier): Claude Opus 5.5 ($4/$20)، GPT-6 Astra ($10/$50) | حدود ۱۴ دلار (Opus 5.5) تا حدود ۳۵ دلار (Astra) | قضاوت‌های کیفی و پیچیده (subjective)، موارد حیاتی از نظر ایمنی (safety-critical)، تعیین سقف عملکرد |
-| میان‌رده (Mid): Claude Sonnet 5.5، GPT-6.1 Sol (هر دو $2/$10) | حدود ۷ دلار | اکثر داورهای محیط پروداکشن پس از اعتبارسنجی |
+| پیشرو (Frontier): Claude Opus 5.5 ($4/$20)، GPT-6.3 Astra ($8/$40) | حدود ۱۴ دلار (Opus 5.5) تا حدود ۲۸ دلار (Astra) | قضاوت‌های کیفی و پیچیده (subjective)، موارد حیاتی از نظر ایمنی (safety-critical)، تعیین سقف عملکرد |
+| میان‌رده (Mid): GPT-6.2 Sol، Claude Sonnet 5.5 (هر دو $2/$10)، Gemini 4 Hydrogen ($1.50/$7.50) | حدود ۵.۲۵ دلار (Hydrogen) تا حدود ۷ دلار | اکثر داورهای محیط پروداکشن پس از اعتبارسنجی |
 | کوچک (Small): Gemini 3.8 Flash، Claude Haiku 5.5، GPT-6 Luna | حدود ۰.۳۵ دلار (Luna یا Haiku 5.5) تا حدود ۳.۵۰ دلار (نسخه قدیمی‌تر Haiku 4.5)؛ Gemini 3.8 Flash حدود ۲.۶۰ دلار با تخفیف، حدود ۵.۲۵ دلار با قیمت رسمی | معیارهای شفاف و سرراست، روبیک‌های ارزیابی با تعریف مشخص |
-| مدل تصمیم‌گیری تایپ‌شده (Typed decision model): TypeSafe Jev (دسترسی زودهنگام)، OpenAI Decisions API | حدود ۰.۰۸ دلار (Jev) تا حدود ۰.۲۰ دلار (Decisions API) | معیارهای چک‌لیست دودویی روی ۱۰۰٪ ترافیک |
+| مدل تصمیم‌گیری تایپ‌شده (Typed decision model): TypeSafe Jev، OpenAI Decisions API، Gemini Decision 2 | حدود ۰.۰۸ دلار (Jev) تا حدود ۰.۲۰ دلار (OpenAI یا Gemini) | معیارهای چک‌لیستی یا مبتنی بر مرجع روی ۱۰۰٪ ترافیک |
 | مبتنی بر کد (Code-based) | ۰ دلار | بررسی‌های فرمت، تطبیق الگو (pattern matching)، اعتبارسنجی |
 
-فرض بر این است که به ازای هر قضاوت، حدود ۲,۰۰۰ Token ورودی و حدود ۳۰۰ Token خروجی با قیمت‌های رسمی استاندارد به ازای هر ۱ میلیون Token (ورودی/خروجی) تا نوامبر ۲۰۲۶ مصرف می‌شود؛ به [فصل قیمت‌گذاری](02-model-landscape/03-pricing-and-costs.md) مراجعه کنید. Tokenهای استدلال (Reasoning tokens) به عنوان خروجی محاسبه می‌شوند؛ مدل Claude Opus 5.5 امکان خاموش کردن تفکر (thinking) را ندارد و پایین‌ترین تنظیم تفکر در Sonnet 5.5 مقدار `between_tools` است و نه خاموش، بنابراین پیش از اعتماد به این اعداد، Tokenهای خروجی واقعی را روی مجموعه توسعه (dev set) خود بسنجید. مدل Gemini 3.8 Flash تا ۳۱ دسامبر ۲۰۲۶ با قیمت‌گذاری اولیه/تبلیغاتی (۰.۷۵ دلار/۳.۷۵ دلار، حدود ۲.۶۰ دلار به ازای هر ۱ هزار درخواست) عرضه می‌شود و پس از آن ۱.۵۰ دلار/۷.۵۰ دلار (حدود ۵.۲۵ دلار به ازای هر ۱ هزار) خواهد بود. مدل Claude Haiku 5.5 (عرضه عمومی در ۷ اکتبر ۲۰۲۶) برای Promptهایی تا سقف ۱۰۰ هزار Token با احتساب خواندن و نوشتن حافظه کش، هزینه‌ای معادل ۰.۱۰ دلار/۰.۵۰ دلار دارد و برای مقادیر بالاتر از آن، ۰.۵۰ دلار/۲.۵۰ دلار برای کل درخواست محاسبه می‌شود؛ Promptهای داور بسیار پایین‌تر از این خط آستانه قرار می‌گیرند، اما توکنایزر (tokenizer) آن برای متنی یکسان حدود ۳۰٪ Token بیشتری نسبت به Haiku 4.5 محاسبه می‌کند. این مدل پارامترهای `temperature`، `top_p`، `top_k` و `budget_tokens` را با خطای 400 رد می‌کند، بنابراین هارنس/زیرساخت اجرای داور (judge harness) که از Haiku 4.5 پورت شده باشد، علاوه بر اعتبارسنجی مجدد نیازمند تغییرات کد نیز خواهد بود. مدل Haiku 4.5 تا ۶ نوامبر همچنان روی Claude API در وضعیت فعال (Active) باقی مانده و هیچ اطلاعیه منسوخ‌شدنی (deprecation notice) برای آن صادر نشده است (بنابراین طبق قاعده ۶۰ روزه، دست‌کم تا حدود ژانویه ۲۰۲۷ فعال خواهد بود؛ Anthropic در ۲۹ اکتبر آن را فقط از انتخاب‌گر مدل در برنامه‌های مصرف‌کننده Claude حذف کرد)، در حالی که Microsoft Foundry تاریخ ۱۵ نوامبر ۲۰۲۶ را برای استقرار (Deployment) مدل `claude-haiku-4-5` خود ذکر کرده است. قابلیت تعویض داور (swappable بودن) را حفظ کنید.
+فرض بر این است که به ازای هر قضاوت، حدود ۲,۰۰۰ Token ورودی و حدود ۳۰۰ Token خروجی با قیمت‌های رسمی استاندارد به ازای هر ۱ میلیون Token (ورودی/خروجی) تا دسامبر ۲۰۲۶ مصرف می‌شود؛ به [فصل قیمت‌گذاری](02-model-landscape/03-pricing-and-costs.md) مراجعه کنید. Tokenهای استدلال (Reasoning tokens) به عنوان خروجی محاسبه می‌شوند؛ مدل Claude Opus 5.5 امکان خاموش کردن تفکر (thinking) را ندارد و پایین‌ترین تنظیم تفکر در Sonnet 5.5 مقدار `between_tools` است و نه خاموش، بنابراین پیش از اعتماد به این اعداد، Tokenهای خروجی واقعی را روی مجموعه توسعه (dev set) خود بسنجید. مدل Gemini 3.8 Flash تا ۳۱ دسامبر ۲۰۲۶ با قیمت‌گذاری اولیه/تبلیغاتی (۰.۷۵ دلار/۳.۷۵ دلار، حدود ۲.۶۰ دلار به ازای هر ۱ هزار درخواست) عرضه می‌شود و پس از آن ۱.۵۰ دلار/۷.۵۰ دلار (حدود ۵.۲۵ دلار به ازای هر ۱ هزار) خواهد بود که دقیقاً هم‌قیمت Gemini 4 Hydrogen است، بنابراین برای کارهای جدید Hydrogen را ارزیابی کنید. مدل Claude Haiku 5.5 (عرضه عمومی در ۷ اکتبر ۲۰۲۶) برای Promptهایی تا سقف ۱۰۰ هزار Token با احتساب خواندن و نوشتن حافظه کش، هزینه‌ای معادل ۰.۱۰ دلار/۰.۵۰ دلار دارد و برای مقادیر بالاتر از آن، ۰.۵۰ دلار/۲.۵۰ دلار برای کل درخواست محاسبه می‌شود؛ Promptهای داور بسیار پایین‌تر از این خط آستانه قرار می‌گیرند، اما توکنایزر (tokenizer) آن برای متنی یکسان حدود ۳۰٪ Token بیشتری نسبت به Haiku 4.5 محاسبه می‌کند. این مدل پارامترهای `temperature`، `top_p`، `top_k` و `budget_tokens` را با خطای 400 رد می‌کند، بنابراین هارنس/زیرساخت اجرای داور (judge harness) که از Haiku 4.5 پورت شده باشد، علاوه بر اعتبارسنجی مجدد نیازمند تغییرات کد نیز خواهد بود. مدل Haiku 4.5 تا ۱۶ دسامبر ۲۰۲۶ هیچ اطلاعیه منسوخ‌شدنی روی Claude API نداشته است، در حالی که Microsoft Foundry تاریخ ۲۲ فوریه ۲۰۲۷ را فهرست کرده است. قابلیت تعویض داور (swappable بودن) را حفظ کنید.
 
-**مدل‌های تصمیم‌گیری تایپ‌شده (Typed decision models) رده جدیدی هستند.** مدل Jev (از شرکت TypeSafe AI، که در ۱۵ سپتامبر ۲۰۲۶ از حالت مخفیانه یا stealth خارج شد) به جای متن تولیدی، یک حکم تایپ‌شده (بله/خیر، دسته‌بندی یا امتیاز) را همراه با یک احتمال بازمی‌گرداند؛ با هزینه ۰.۰۴۲ دلار به ازای هر ۱ میلیون Token ورودی بدون محاسبه هزینه برای خروجی (قیمت ارائه‌دهنده، دسترسی زودهنگام). پلتفرم‌های LangSmith، Langfuse، Braintrust، Opik و DeepEval ظرف دو هفته آن را به عنوان یک گزینه داوری اضافه کردند. یک مقایسه زوجی توسط رائو و کالیسون-برچ (arXiv 2609.29769) نشان داد که داورهای روبیک مبتنی بر LLM بین ۱۶ تا ۳۲۵ برابر گران‌تر بوده و ۲۸ تا ۳۵۰ برابر زمان بیشتری می‌برند، در حالی که تفاوت دقت معنادار حداکثر در ۸ مورد از ۲۷ مقایسه زوجی مشاهده شد؛ مدل Jev در معیارهای چک‌لیست دودویی قوی‌ترین عملکرد را داشت و در معیارهای رتبه‌ای (ordinal) عقب‌تر بود. این مدل هیچ استدلال متنی ارائه نمی‌دهد و امکان امتناع از رای دادن (abstain) را ندارد، بنابراین در هر جایی که لازم است یک انسان دلیل قضاوت را بخواند، یک داور LLM را حفظ کنید. ابزار Decisions API شرکت OpenAI نسخه دست‌اول (first-party) از همین رده است که هزینه آن صرفاً بر اساس ورودی محاسبه می‌شود ([موضوع ۱۶ در Research Radar](RESEARCH-RADAR.md#16-decision-models-typed-answers-with-probabilities)). از هر کدام که استفاده می‌کنید، به جای تکیه بر احتمال خام، آستانه قبولی (pass threshold) را بر روی مجموعه برچسب‌گذاری‌شده اختصاصی خود تنظیم (fit) کنید: پژوهش TypedBench (arXiv 2610.11392، اکتبر ۲۰۲۶) دریافت مدل تصمیم‌گیری میزبانی‌شده‌ای که آزمایش کرده است، به صورت سیستماتیک دچار کم‌اطمینانی (underconfident) بوده و به نحوه نگارش عبارات حساس است.
+**مدل‌های تصمیم‌گیری تایپ‌شده (Typed decision models) رده مستقلی برای خود هستند.** این مدل‌ها به جای متن تولیدی، یک حکم تایپ‌شده (بله/خیر، دسته‌بندی یا امتیاز) را همراه با یک احتمال بازمی‌گردانند و Tokenهای خروجی رایگان هستند. مدل Jev شرکت TypeSafe به‌صورت سلف‌سرویس با قیمت ۰.۰۴۲ دلار به ازای هر ۱ میلیون Token ورودی در دسترس است؛ سرویس OpenAI Decisions API (عرضه عمومی/GA) و Gemini Decision 2 گوگل (۱۵ دسامبر ۲۰۲۶، `v1beta`) با قیمت ۰.۱۰ دلار عرضه می‌شوند. پلتفرم‌های LangSmith، Langfuse، Braintrust، Opik و DeepEval همگی از Jev به‌عنوان داور پشتیبانی می‌کنند و API پایدار Langfuse از ۲۵ نوامبر ارزیاب‌های مدل تصمیم‌گیری را می‌پذیرد.
+
+- **جایی که با داور LLM برابری می‌کنند:** یک مقایسه زوجی توسط رائو و کالیسون-برچ (arXiv 2609.29769) نشان داد که داورهای روبیک مبتنی بر LLM بین ۱۶ تا ۳۲۵ برابر Jev هزینه داشتند و ۲۸ تا ۳۵۰ برابر زمان بیشتری بردند، در حالی که تفاوت دقت معنادار تنها در ۸ مورد از ۲۷ مقایسه مشاهده شد. مدل Jev در معیارهای چک‌لیست دودویی قوی‌ترین عملکرد را داشت و در معیارهای رتبه‌ای (ordinal) عقب‌تر بود.
+- **جایی که برابری نمی‌کنند:** بدون مرجع، آسان‌گیر هستند. روی ۹۷ پرسش با پاسخ مشخص، سرویس OpenAI Decisions API (آزمایش‌شده در نسخه بتا) ۶۲.۷٪ از پاسخ‌های نادرست را رد کرد، در مقایسه با ۹۳.۷٪ برای GPT-6 Luna با استدلال؛ با در اختیار داشتن یک پاسخ مرجع مورد اعتماد، هر چهار داور آزمایش‌شده بیش از ۹۰٪ را رد کردند (arXiv 2612.12159، دسامبر ۲۰۲۶). از آن‌ها برای بررسی در برابر یک مرجع، متن منبع یا یک چک‌لیست استفاده کنید، نه برای استنباط درستی پاسخ.
+- **آنچه باید تنظیم کنید:** آستانه قبولی را روی برچسب‌های خودتان، به‌ازای هر مدل و هر پرسش برازش (fit) کنید، زیرا عدم کالیبراسیون در هر دو جهت رخ می‌دهد. در جاهایی که ممکن است کانتکست ناقص باشد، یک گزینه صریح «شواهد ناکافی» (insufficient evidence) اضافه کنید. در هر جایی که یک انسان نیاز دارد دلیل قضاوت را بخواند، داور LLM را حفظ کنید، زیرا استدلال متنی ارائه نمی‌شود.
+
+برای فرمت‌های درخواست، محدودیت‌ها و تفاوت‌های ارائه‌دهندگان به بخش [مدل‌های تصمیم‌گیری و Decision APIها](02-model-landscape/05-decision-models-and-decision-apis.md) مراجعه کنید.
 
 **نکته:** کار را با یک مدل قدرتمند شروع کنید، Prompt داور خود را اعتبارسنجی نمایید، سپس تست کنید که آیا یک مدل ارزان‌تر می‌تواند TPR/TNR مشابهی ارائه دهد یا خیر. در اغلب موارد این اتفاق می‌افتد.
 
@@ -2785,7 +2808,7 @@ def cached_eval(trace, eval_fn, judge_version):
 
 ### استراتژی ۵: پردازش دسته‌ای (Batch) و استفاده از Prompt Caching در اجراهای آفلاین
 
-اجراهای آفلاین داور نیازی به پاسخ‌های آنی ندارند. هزینه APIهای دسته‌ای (Batch APIs) در شرکت‌های Anthropic، OpenAI و Google معادل ۵۰٪ قیمت رسمی است (هزینه Batch مدل Sonnet 5.5 برابر ۱ دلار/۵ دلار به ازای هر ۱ میلیون Token است؛ و GPT-6 Sol Batch/Flex معادل ۱ دلار/۵ دلار است) و نتایج ظرف ۲۴ ساعت بازگردانده می‌شوند. همچنین Prompt داور (روبیک به همراه مثال‌های few-shot) یک پیشوند پایدار (stable prefix) است: آن را در ابتدا و trace را در انتها قرار دهید؛ در این حالت مکانیزم prompt caching در اکثر مدل‌های فعلی، هزینه پیشوند تکراری را با ضریب ۰.۱ برابر ورودی پایه محاسبه می‌کند (۰.۰۵ برابر در Claude Opus 5.5 و GPT-6.1 Sol).
+اجراهای آفلاین داور نیازی به پاسخ‌های آنی ندارند. هزینه APIهای دسته‌ای (Batch APIs) در شرکت‌های Anthropic، OpenAI و Google معادل ۵۰٪ قیمت رسمی است (هزینه Batch مدل‌های Sonnet 5.5 و GPT-6.2 Sol هر دو ۱ دلار/۵ دلار به ازای هر ۱ میلیون Token است) و نتایج ظرف ۲۴ ساعت بازگردانده می‌شوند. همچنین Prompt داور (روبیک به همراه مثال‌های few-shot) یک پیشوند پایدار (stable prefix) است: آن را در ابتدا و trace را در انتها قرار دهید؛ در این حالت مکانیزم prompt caching در اکثر مدل‌های فعلی، هزینه پیشوند تکراری را با ضریب ۰.۱ برابر ورودی پایه محاسبه می‌کند (۰.۰۵ برابر در Claude Opus 5.5، Claude Sonnet 5.5، GPT-6.2 Sol و Gemini 4). در GPT-6.2 به بعد، روبیک را در اولین پیام `developer` نگه دارید: فیلد سطح بالای `instructions` در Responses API حتی هنگام برخورد کش (cache hit) با نرخ بدون کش محاسبه می‌شود. از ۱۲ ژانویه ۲۰۲۷ (برنامه‌ریزی‌شده)، Gemini 4 نیز به‌طور پیش‌فرض نوشتن در کش را با نرخ ۱.۲۵ برابر محاسبه می‌کند و Batch فعلاً معاف است.
 
 ### ملاحظات تاخیر (Latency) برای گاردریل‌های بلادرنگ (Real-Time Guardrails)
 
@@ -2793,7 +2816,7 @@ def cached_eval(trace, eval_fn, judge_version):
 |---|---|---|
 | بررسی‌های Regex/کد | <1ms | بله |
 | شباهت امبدینگ (Embedding similarity) | 10-50ms | بله |
-| مدل تصمیم‌گیری تایپ‌شده (Jev) | میانگین حدود ۰.۴ ثانیه (اندازه‌گیری LangChain) | در مرز پذیرش (یک فراخوانی شبکه اضافه می‌کند) |
+| مدل تصمیم‌گیری تایپ‌شده (Jev، Gemini Decision 2، OpenAI Decisions API) | ۰.۰۹ تا ۰.۲۱ ثانیه به ازای هر تسک (Artificial Analysis، دسامبر ۲۰۲۶)؛ میانگین حدود ۰.۴ ثانیه برای Jev در تست LangChain | اغلب بله (یک فراخوانی شبکه اضافه می‌کند؛ از منطقه خودتان اندازه‌گیری کنید) |
 | مدل LLM کوچک (در رده Haiku، تلاش پردازشی پایین) | 200-500ms | در مرز پذیرش (تاخیر محسوسی اضافه می‌کند) |
 | داور LLM | حدود ۲-۳ ثانیه برای داورهای LLM در همان تست LangChain؛ در سطوح بالاتر تلاش استدلالی بیشتر است | خیر (فقط به صورت آفلاین استفاده شود) |
 
@@ -2815,7 +2838,7 @@ def cached_eval(trace, eval_fn, judge_version):
 
 **LangWatch:**
 ```bash
-pip install langwatch
+pip install "langwatch>=1.4.1,<2"  # samples target SDK 1.x
 # Sign up at langwatch.ai or self-host (Docker Compose or Helm)
 ```
 
@@ -2906,11 +2929,11 @@ for index, row in evaluation.loop(daily_traces_df.iterrows(), threads=8):
 for trace in daily_traces:
     # Code-based
     markdown_result = eval_no_markdown(trace)
-    langfuse.create_score(trace_id=trace.id, name="markdown", ...)
+    langfuse.create_score(trace_id=trace.id, name="markdown", value=1 if markdown_result["passed"] else 0, data_type="BOOLEAN")
     
     # LLM-based
     dietary_result = run_dietary_judge(trace)
-    langfuse.create_score(trace_id=trace.id, name="dietary", ...)
+    langfuse.create_score(trace_id=trace.id, name="dietary", value=1 if dietary_result["label"] == "PASS" else 0, data_type="BOOLEAN")
 ```
 
 #### روز ۱۰-۱۱: راه‌اندازی هشدارها
@@ -2936,7 +2959,7 @@ if check_for_degradation(today_failure_rate, avg_failure_rate):
 **پلتفرم Langfuse:** داشبوردهای آماده برای تاخیر (Latency)، هزینه و میزان مصرف؛ امکان ساخت داشبورد سفارشی در رابط کاربری برای بررسی روندهای امتیاز، یا دریافت امتیازها از طریق API:
 ```python
 # Fetch recent scores (Scores API v3, Python SDK 4.8.1 to 4.x; the v1/v2 score
-# list endpoints are deprecated and leave Langfuse Cloud on November 16, 2026).
+# list endpoints passed their Langfuse Cloud removal date on November 16, 2026).
 # SDK v5 removed scores_v3 with no alias: call langfuse.api.scores.get_many()
 scores, cursor = [], None
 while True:
@@ -3064,17 +3087,17 @@ plot_dashboard(failure_rates)
 ### فریم‌ورک‌های ارزیابی
 
 - **ارزیاب‌های LangWatch** - بیش از ۳۰ ارزیاب آماده که ایمنی، کیفیت و RAG را پوشش می‌دهند، به همراه قالب‌های LLM-as-judge برای معیارهای اختصاصی شما
-- **ارزیابی‌های Langfuse** - ارزیاب‌های مدیریت‌شده LLM-as-a-Judge بر اساس قالب‌ها، و ارزیاب‌های سفارشی از طریق SDK
-- **ابزار Promptfoo** - ابزار خط فرمان (CLI) متن‌باز (MIT) برای ارزیابی و تیم قرمز (Red-teaming) که اکنون بخشی از OpenAI است؛ این ابزار مقصد مهاجرت پیشنهادی OpenAI برای پلتفرم میزبانی‌شده Evals آن است که در ۳۰ نوامبر ۲۰۲۶ تعطیل می‌شود
+- **ارزیابی‌های Langfuse** - ارزیاب‌های مدیریت‌شده LLM-as-a-Judge بر اساس قالب‌ها، ارزیاب‌های مدل تصمیم‌گیری، و ارزیاب‌های سفارشی از طریق SDK
+- **ابزار Promptfoo** - ابزار خط فرمان (CLI) متن‌باز (MIT) برای ارزیابی و تیم قرمز (Red-teaming) که اکنون بخشی از OpenAI است؛ این ابزار مقصد مهاجرت پیشنهادی OpenAI برای پلتفرم میزبانی‌شده Evals آن است که در ۳۰ نوامبر ۲۰۲۶ تعطیل شد. از نسخه 0.127.0 به Node 22.22.2+، 24.15+ یا 26+ نیاز دارد
 - **مجموعه Simple Evals** (متعلق به OpenAI) - از ژوئیه ۲۰۲۵ فریز شده است (بدون مدل‌ها یا نتایج جدید)؛ همچنان پیاده‌سازی‌های مرجع HealthBench ،BrowseComp و SimpleQA را میزبانی می‌کند
-- **ابزار Ragas** - تخصصی برای ارزیابی RAG
+- **ابزار Ragas** - تخصصی برای ارزیابی RAG؛ از نسخه 0.4.4 یا بالاتر استفاده کنید که مشکل نصب تازه خراب و آسیب‌پذیری CVE-2026-6587 را برطرف می‌کند
 - **ابزار DeepEval** - فریم‌ورک جامع ارزیابی
 
 ### کتابخانه‌های کلیدی
 
 - **ابزار judgy** - تصحیح سوگیری آماری برای داوران LLM: [github.com/ai-evals-course/judgy](https://github.com/ai-evals-course/judgy)
 - **کتابخانه rank_bm25** - بازیابی BM25 برای سیستم‌های RAG
-- **کتابخانه litellm** - رابط API یکپارچه برای LLM
+- **کتابخانه litellm** - رابط API یکپارچه برای LLM. بر اساس هش پین کنید و هرگز نسخه‌های 1.82.7، 1.82.8 یا 1.107.0 را که آلوده شده بودند نصب نکنید؛ اگر پروکسی را اجرا می‌کنید، نسخه 1.113.5 یا بالاتر را دریافت کنید ([کف نسخه‌های وصله‌شده](12-security-and-access/03-patching-and-secure-defaults.md))
 
 ### ماتریس مقایسه پلتفرم‌ها
 
@@ -3391,7 +3414,7 @@ RETURN YOUR EVALUATION IN JSON FORMAT:
 
 **چرا این روش موثر است:** وقتی مدل ابتدا برچسب را می‌نویسد، توضیح ارائه‌شده به یک توجیه‌تراشی پسینی (post-hoc rationalization) تبدیل می‌شود. اما وقتی استدلال در ابتدا قرار می‌گیرد، مدل واقعاً به تامل و بررسی می‌پردازد و برچسب نهایی به شکلی منطقی از دل آن حاصل می‌شود.
 
-**در مدل‌های استدلالی (Reasoning Models):** بیشتر داورهای پیشگام (frontier) فعلی پیش از پاسخ‌دهی استدلال می‌کنند که اغلب در قالب تفکر پنهان (hidden thinking) انجام می‌شود (Claude Opus 5.5 اصلاً امکان خاموش کردن تفکر را ندارد). با این وجود، فیلد توضیحات متنی را در هر صورت حفظ کنید: این همان استدلالی است که در طول تحلیل خطا بررسی و ارزیابی (audit) می‌کنید. داورهای مدل تصمیم‌گیری مقید به نوع (Typed decision-model) مانند Jev هیچ استدلالی بازنمی‌گردانند، که این موضوع مهم‌ترین چیزی است که در ازای قیمت ارزان‌تر آن‌ها فدا می‌کنید.
+**در مدل‌های استدلالی (Reasoning Models):** بیشتر داورهای پیشگام (frontier) فعلی پیش از پاسخ‌دهی استدلال می‌کنند که اغلب در قالب تفکر پنهان (hidden thinking) انجام می‌شود (Claude Opus 5.5 اصلاً امکان خاموش کردن تفکر را ندارد). با این وجود، فیلد توضیحات متنی را در هر صورت حفظ کنید: این همان استدلالی است که در طول تحلیل خطا بررسی و ارزیابی (audit) می‌کنید. داورهای مدل تصمیم‌گیری مقید به نوع (Typed decision-model) هیچ استدلالی بازنمی‌گردانند، که این موضوع مهم‌ترین چیزی است که در ازای قیمت ارزان‌تر آن‌ها فدا می‌کنید.
 
 ### 2. در تعیین معیارها به شکلی بی‌رحمانه دقیق و صریح باشید
 
@@ -3439,7 +3462,7 @@ What does NOT count as a failure:
 | تولید نقدهای متنوع | 0.5-0.7 | تا حدی خلاقیت برای بررسی از زوایای مختلف |
 | ایده‌پردازی برای حالت‌های شکست (Failure Modes) | 0.7-1.0 | خلاقیت بالا برای کاوش و اکتشاف |
 
-**بسیاری از مدل‌های داور فعلی دیگر پارامتر temperature را نمی‌پذیرند.** از زمان نسخه `2026-10-21` از Anthropic API، که هر هشت نسخه اصلی جدید SDK و CLI آن (شامل Python و TypeScript) به‌طور پیش‌فرض آن را ارسال می‌کنند، پارامترهای `temperature`، `top_p` و `top_k` روی همه مدل‌های Claude خطای 400 بازمی‌گردانند، حتی در مقادیر پیش‌فرضشان؛ در نسخه‌های قبلی، مدل‌های Claude 4.7 و بعد از آن نیز مقادیر غیرپیش‌فرض را رد می‌کردند، و Python SDK 1.0 (۲۰ اوت ۲۰۲۶) این سه پارامتر را از متدهای Messages حذف کرده بود. گوگل نیز همین پارامترها را در تاریخ ۲۱ ژوئیه ۲۰۲۶ در Gemini API منسوخ اعلام کرد و GPT-6 Astra نیز هیچ مقدار سفارشی برای temperature یا top_p نمی‌پذیرد. در این مدل‌ها، تکرارپذیری از طریق ثابت نگه‌داشتن (pinning) سایر موارد حاصل می‌شود:
+**بسیاری از مدل‌های داور فعلی دیگر پارامتر temperature را نمی‌پذیرند.** از زمان نسخه `2026-10-21` از Anthropic API، که هر هشت نسخه اصلی جدید SDK و CLI آن (شامل Python و TypeScript) به‌طور پیش‌فرض آن را ارسال می‌کنند، پارامترهای `temperature`، `top_p` و `top_k` روی همه مدل‌های Claude خطای 400 بازمی‌گردانند، حتی در مقادیر پیش‌فرضشان؛ در نسخه‌های قبلی، مدل‌های Claude 4.7 و بعد از آن نیز مقادیر غیرپیش‌فرض را رد می‌کردند، و Python SDK 1.0 (۲۰ اوت ۲۰۲۶) این سه پارامتر را از متدهای Messages حذف کرده بود. گوگل نیز همین پارامترها را در تاریخ ۲۱ ژوئیه ۲۰۲۶ در Gemini API منسوخ اعلام کرد، مدل Gemini 4 Carbon آن‌ها را بدون خطا نادیده می‌گیرد، و مدل‌های GPT-6.2 و GPT-6.3 هیچ temperature، top_p یا logprobs نمی‌پذیرند. در این مدل‌ها، تکرارپذیری از طریق ثابت نگه‌داشتن (pinning) سایر موارد حاصل می‌شود:
 
 - شناسه دقیق مدل (یک snapshot تاریخ‌دار، در صورتی که ارائه‌دهنده آن را فراهم کرده باشد) و میزان تلاش استدلالی (reasoning effort) یا سطح تفکر (thinking level)
 - نسخه Prompt داور و مجموعه Few-Shot
@@ -3473,6 +3496,7 @@ Return your evaluation as JSON:
 | **سوگیری موقعیت (Position bias)** | داور گزینه اول یا آخر را در یک لیست ترجیح می‌دهد | در صورت مقایسه چندین خروجی، ترتیب آن‌ها را تصادفی کنید |
 | **سوگیری تاییدطلبی / چاپلوسی (Sycophancy bias)** | داور با متنی که لحنی مطمئن و بااعتمادبه‌نفس دارد موافقت می‌کند | مثال‌هایی اضافه کنید که در آن‌ها متنی با لحن بااعتمادبه‌نفس نادرست است |
 | **سوگیری لنگراندازی (Anchoring bias)** | داور تحت تاثیر نخستین شواهد قرار می‌گیرد | به داور دستور دهید قبل از نتیجه‌گیری، تمام شواهد را مد نظر قرار دهد |
+| **بیش‌برآورد هم‌ترازان (Overrating peers)** | داور به خروجی مدل‌هایی که به اندازه خودش یا قوی‌تر از آن هستند امتیاز بیش از حد می‌دهد | هر زمان که داور به‌وضوح از سیستم مورد ارزیابی قوی‌تر نیست، یک بخش برچسب‌گذاری‌شده توسط انسان را حفظ کنید |
 
 ### 8. جریان کاری پالایش تکرارشونده (Iterative Refinement)
 
@@ -3495,13 +3519,13 @@ Return your evaluation as JSON:
 
 ### 9. انتخاب مدل برای داورها
 
-| رده مدل (نمونه‌ها، نوامبر ۲۰۲۶) | زمان استفاده | آنچه باید انتظار داشت |
+| رده مدل (نمونه‌ها، دسامبر ۲۰۲۶) | زمان استفاده | آنچه باید انتظار داشت |
 |---|---|---|
-| پیشرو (Frontier): Claude Opus 5.5، GPT-6 Astra | ارزیابی‌های با ریسک بالا (High-stakes evals)، استدلال پیچیده، تعیین سقف عملکرد | بالاترین میزان توافق بر سر معیارهای ظریف و دقیق؛ کندترین و گران‌ترین |
-| میان‌رده (Mid): Claude Sonnet 5.5، GPT-6.1 Sol | اغلب داورهای محیط پروداکشن پس از اعتبارسنجی | معمولاً در معیارهای ارزیابی (rubrics) با مشخصات دقیق، با سقف عملکرد برابری می‌کند |
+| پیشرو (Frontier): Claude Opus 5.5، GPT-6.3 Astra | ارزیابی‌های با ریسک بالا (High-stakes evals)، استدلال پیچیده، تعیین سقف عملکرد | بالاترین میزان توافق بر سر معیارهای ظریف و دقیق؛ کندترین و گران‌ترین |
+| میان‌رده (Mid): GPT-6.2 Sol، Claude Sonnet 5.5، Gemini 4 Hydrogen | اغلب داورهای محیط پروداکشن پس از اعتبارسنجی | معمولاً در معیارهای ارزیابی (rubrics) با مشخصات دقیق، با سقف عملکرد برابری می‌کند |
 | کوچک (Small): Claude Haiku 5.5، Gemini 3.8 Flash، GPT-6 Luna | ارزیابی‌های پرحجم و حساس به هزینه | مناسب برای معیارهای کاملاً واضح؛ نرخ TNR را از نزدیک زیر نظر داشته باشید |
-| وزن‌های باز (Open-weight): Qwen3.8-27B (مجوز Apache 2.0)، GLM-5.3-Flash (مجوز MIT)، DeepSeek V4.1-Flash (مجوز MIT) | خودمیزبانی‌شده (Self-hosted)، حساس به حریم خصوصی | بیشترین میزان واریانس بر اساس تسک؛ قبل از اعتماد، اعتبارسنجی کنید |
-| مدل تصمیم‌گیری مقید به نوع (Typed decision model): TypeSafe Jev (دسترسی اولیه)، OpenAI Decisions API | معیارهای چک‌لیست باینری روی تمامی ترافیک | بدون تفاوت معنادار در دقت در مقایسه با داورهای روبریک LLM در حداقل ۱۹ مورد از ۲۷ مقایسه جفتی (arXiv 2609.29769)؛ عملکرد ضعیف‌تر در مقیاس‌های ترتیبی (ordinal)؛ بدون ارائه استدلال (rationale) |
+| وزن‌های باز (Open-weight): Qwen4-35B-A3B (مجوز Apache 2.0)، GLM-5.3-Flash (مجوز MIT)، DeepSeek V4.1-Flash-1214 (مجوز MIT) | خودمیزبانی‌شده (Self-hosted)، حساس به حریم خصوصی | بیشترین میزان واریانس بر اساس تسک؛ قبل از اعتماد، اعتبارسنجی کنید |
+| مدل تصمیم‌گیری مقید به نوع (Typed decision model): OpenAI Decisions API، Gemini Decision 2، TypeSafe Jev | معیارهای چک‌لیستی یا مبتنی بر مرجع روی تمامی ترافیک | برای Jev، بدون تفاوت معنادار در دقت در مقایسه با داورهای روبریک LLM در ۱۹ مورد از ۲۷ مقایسه جفتی (arXiv 2609.29769)؛ عملکرد ضعیف‌تر در مقیاس‌های ترتیبی (ordinal)، آسان‌گیر بدون مرجع، بدون ارائه استدلال (rationale) |
 
 تنها معیار دقتی که اهمیت دارد، مقادیر TPR/TNR خود شما روی یک مجموعه آزمون مجزا و دیده‌نشده (held-out test set) است؛ آمارهای دقت منتشرشده برای داورها به تسک‌های دیگر تعمیم پیدا نمی‌کند.
 
@@ -3549,7 +3573,7 @@ langfuse = get_client()
 langfuse.create_prompt(
     name="dietary-judge",
     prompt=judge_prompt_text_v3,
-    config={"model": "gpt-4o", "temperature": 0},  # stored with the version
+    config={"model": "gpt-6.2-sol", "reasoning_effort": "medium"},  # stored with the version
     labels=["staging"],  # promote to "production" after validation
     commit_message="Added edge cases for keto (dev TNR 81% -> 92%)",
 )
@@ -3561,7 +3585,7 @@ langfuse.create_prompt(
 
 ## پیوست F: مرجع متدهای پلتفرم (LangWatch و Langfuse)
 
-امضاهای زیر با نسخه منتشرشده LangWatch Python SDK 1.4.0 و Langfuse Python SDK 4.16.0 مطابقت دارند (نسخه را روی `langfuse<5` پین کنید؛ نسخه ۵ که در ۱۴ اکتبر ۲۰۲۶ منتشر شد، `api.scores_v3`، `api.legacy.*` و `api.trace.*` را حذف کرده است). در مواردی که میان مستندات ارائه‌دهنده و SDK منتشرشده آن مغایرت وجود دارد (متد `prompts.create(model=...)` در LangWatch یک نمونه از آن است)، به امضای SDK اعتماد کنید و پیش از ارتقا، هر دو را مجدداً بررسی نمایید.
+امضاهای زیر با نسخه منتشرشده LangWatch Python SDK 1.4.0 و Langfuse Python SDK 4.16.0 مطابقت دارند (نسخه را روی `langfuse<5` پین کنید؛ نسخه ۵ که در ۱۴ اکتبر ۲۰۲۶ منتشر شد، `api.scores_v3`، `api.legacy.*` و `api.trace.*` را حذف کرده است). برای LangWatch، نسخه را روی `langwatch>=1.4.1,<2` پین کنید؛ نسخه 2.0.0 در ۱۸ نوامبر ۲۰۲۶ منتشر شد. در مواردی که میان مستندات ارائه‌دهنده و SDK منتشرشده آن مغایرت وجود دارد (متد `prompts.create(model=...)` در LangWatch یک نمونه از آن است)، به امضای SDK اعتماد کنید و پیش از ارتقا، هر دو را مجدداً بررسی نمایید.
 
 ### LangWatch
 
@@ -3731,8 +3755,8 @@ langfuse = get_client()
 # always bound the time window. Needs a Langfuse v4 server (Cloud, or
 # self-hosted after upgrading; on a v3 server use api.legacy.observations_v1,
 # which SDK v5 removed along with v3-server support).
-# The trace list/get endpoints (langfuse.api.trace.*) are deprecated and
-# leave Langfuse Cloud on November 16, 2026.
+# The old trace list/get endpoints (langfuse.api.trace.*) passed their
+# removal date on Langfuse Cloud on November 16, 2026.
 observations = langfuse.api.observations.get_many(
     trace_id="trace_id",
     fields="core,basic,io,usage",
@@ -3911,7 +3935,7 @@ compiled = prompt.compile(role="chef", question="Best pasta recipe?")
 
 ۹. **ارزیابی‌های ایمنی اختیاری نیستند** - پیش از آنکه نگران ارزیابی‌های کیفی باشید، باید قابلیت‌های شناسایی تزریق Prompt (Prompt injection)، نشت اطلاعات هویتی حساس (PII leakage) و جیل‌بریک (Jailbreak) فعال و در حال اجرا باشند.
 
-۱۰. **ابتدا با مدل‌های گران‌تر شروع کنید، سپس بهینه‌سازی نمایید** - از یک قاضی پیشرو و مرزی (مانند Claude Opus 5.5 یا GPT-6 Astra) برای تعیین سقف عملکرد خود استفاده کنید؛ سپس بسنجید که آیا مدلی ارزان‌تر می‌تواند عملکردی معادل آن ارائه دهد یا خیر. در اغلب موارد این امکان وجود دارد.
+۱۰. **ابتدا با مدل‌های گران‌تر شروع کنید، سپس بهینه‌سازی نمایید** - از یک قاضی پیشرو و مرزی (مانند Claude Opus 5.5 یا GPT-6.3 Astra) برای تعیین سقف عملکرد خود استفاده کنید؛ سپس بسنجید که آیا مدلی ارزان‌تر می‌تواند عملکردی معادل آن ارائه دهد یا خیر. در اغلب موارد این امکان وجود دارد.
 
 ۱۱. **نمونه‌برداری بر ارزیابی فراگیر و جامع برتری دارد** - ارزیابی ۱۰٪ از ردگیری‌ها (Traceها) با دقت و استواری آماری، پاسخ بسیار بهتری نسبت به ارزیابی ۱۰۰٪ با یک قاضی نامناسب به شما می‌دهد.
 
@@ -3976,7 +4000,7 @@ compiled = prompt.compile(role="chef", question="Best pasta recipe?")
 
 ### پژوهش‌ها و پیشگامان فکری
 
-- **پلتفرم OpenAI Evals (در حال خروج از خدمت)**: داشبورد و API در تاریخ ۳۰ نوامبر ۲۰۲۶ از دسترس خارج می‌شوند؛ مرحله‌ای فقط‌خواندنی (Read-only) برای ۳۱ اکتبر زمان‌بندی شده بود، اما بهتر است همین حالا خروجی (Export) بگیرید تا اینکه به ویرایش‌های بعدی امید ببندید. راهنمای مهاجرت OpenAI: [انتقال از OpenAI Evals به Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo)
+- **پلتفرم OpenAI Evals (خاموش‌شده)**: داشبورد و API در تاریخ ۳۰ نوامبر ۲۰۲۶ بسته شدند. اگر به موقع خروجی (Export) نگرفته‌اید، دیتاست‌ها را از فایل‌های ذخیره‌شده یا خروجی‌های CI بازسازی کنید. راهنمای مهاجرت OpenAI: [انتقال از OpenAI Evals به Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo)
 - **کتاب راهنمای OpenAI (OpenAI Cookbook)** (مثال‌ها و راهنماهای کاربردی): [cookbook.openai.com](https://cookbook.openai.com/)
 - **پژوهش‌های OpenAI**: [openai.com/research](https://openai.com/research)
 - **پژوهش‌های Anthropic**: [anthropic.com/research](https://www.anthropic.com/research)
@@ -3997,7 +4021,7 @@ compiled = prompt.compile(role="chef", question="Best pasta recipe?")
 | **Langfuse** | پایپ‌لاین‌های سفارشی و ردگیری | مجوز MIT (ماژول‌های سازمانی تجاری هستند) | [گیت‌هاب](https://github.com/langfuse/langfuse) · [مستندات](https://langfuse.com/docs) |
 | **Arize Phoenix** | ردگیری و ارزیابی‌ها، منطبق بر OTel | Elastic-2.0 | [گیت‌هاب](https://github.com/Arize-ai/phoenix) |
 | **Promptfoo** | ابزار خط فرمان (CLI) ارزیابی و تیم قرمز؛ مقصد مهاجرت OpenAI Evals | MIT | [گیت‌هاب](https://github.com/promptfoo/promptfoo) · [مستندات](https://www.promptfoo.dev/docs/intro/) |
-| **RAGAS** | ارزیابی اختصاصی RAG (بدون کامیت از ۲۴ فوریه ۲۰۲۶؛ نسخه v0.4.3 از ۱۳ ژانویه ۲۰۲۶ آخرین نسخه است، پس آن را پین کنید) | Apache 2.0 | [گیت‌هاب](https://github.com/vibrantlabsai/ragas) · [مستندات](https://docs.ragas.io/) |
+| **RAGAS** | ارزیابی اختصاصی RAG (نسخه v0.4.4 در ۱۴ نوامبر ۲۰۲۶، نخستین انتشار آن از ژانویه است، پس آن را پین کنید) | Apache 2.0 | [گیت‌هاب](https://github.com/vibrantlabsai/ragas) · [مستندات](https://docs.ragas.io/) |
 | **Comet Opik** | ردگیری و ارزیابی LLM | Apache 2.0 | [گیت‌هاب](https://github.com/comet-ml/opik) · [وب‌سایت](https://www.comet.com/site/products/opik/) |
 | **judgy** | تصحیح آماری سوگیری | باز (Open) | [گیت‌هاب](https://github.com/ai-evals-course/judgy) |
 | **Braintrust** | آزمایش و لاگ‌گیری | جزئی (Partial) | [مستندات](https://www.braintrust.dev/docs) |

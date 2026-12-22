@@ -94,7 +94,7 @@
 
 ```mermaid
 flowchart LR
-    S1[Stage 1: Extraction<br/>Gemini 3.8 Flash<br/>Self-Consistency k=5] --> S2
+    S1[Stage 1: Extraction<br/>Gemini 4 Hydrogen<br/>Self-Consistency k=5] --> S2
     S2[Stage 2: Analysis<br/>Mixture of Agents<br/>Quant + Narrative + Risk] --> S3
     S3[Stage 3: Verification<br/>Multi-Agent Debate<br/>3 models per claim] --> S4
     S4[Stage 4: Final Review<br/>Panel of Judges<br/>Quality score] --> D{Auto-publish<br/>threshold met}
@@ -186,7 +186,8 @@ flowchart TD
 
 ## خط لوله تجمیعی (Ensemble Pipeline) <a id="ensemble-pipeline"></a>
 
-### مرحله اول: استخراج چندوجهی داده (Gemini 3.8 Flash)
+<a id="stage-1-multimodal-data-extraction-gemini-38-flash"></a>
+### مرحله اول: استخراج چندوجهی داده (Gemini 4 Hydrogen)
 
 <div dir="ltr">
 
@@ -196,16 +197,17 @@ from google.genai import types
 
 class FinancialDataExtractor:
     """
-    Gemini 3.8 Flash (GA) reads 10-K tables and charts as page images plus text.
-    Gemini 3.1 Pro is still a preview model, and preview models carry weaker
-    lifecycle guarantees than a compliance pipeline should depend on.
+    Gemini 4 Hydrogen (GA since November 12, 2026) reads 10-K tables and charts
+    as page images plus text. It lists at the price Gemini 3.8 Flash moves to on
+    January 1, 2027, and Google reports over 5x fewer fabricated claims than
+    3.8 Flash (vendor-reported, so verify on your own filings).
     """
     def __init__(self):
         self.client = genai.Client()
 
     async def extract_metrics(self, doc_pages: list[bytes]) -> dict:
         response = await self.client.aio.models.generate_content(
-            model="gemini-3.8-flash",
+            model="gemini-4-hydrogen",
             contents=[
                 "Extract all balance sheet items into JSON.",
                 *[types.Part.from_bytes(data=p, mime_type="image/png") for p in doc_pages],
@@ -219,6 +221,8 @@ class FinancialDataExtractor:
 ```
 
 </div>
+
+دوره اطلاع‌رسانی Google برای بازنشستگی مدل‌های Gemini 4 روی Google Cloud می‌تواند به کوتاهی ۴۵ روز باشد؛ بنابراین مجموعه ارزیابی استخراج را برای تایید صلاحیت یک جایگزین آماده نگه دارید.
 
 ### مرحله دوم: تولید تحلیل (Claude Opus 5.5)
 
@@ -241,20 +245,21 @@ class AnalysisEngine:
 
 </div>
 
-### مرحله 3a: ممیزی استدلال (GPT-6.1 Sol)
+<a id="stage-3a-reasoning-audit-gpt-61-sol"></a>
+### مرحله 3a: ممیزی استدلال (GPT-6.2 Sol)
 
 <div dir="ltr">
 
 ```python
 class AuditorAgent:
     """
-    GPT-6.1 Sol at high reasoning effort audits claims for subtle accounting
+    GPT-6.2 Sol at high reasoning effort audits claims for subtle accounting
     contradictions. A different model family from the generator is less
     likely to share the generator's blind spots.
     """
     async def audit_claim(self, claim: str, raw_data: str) -> dict:
         response = await self.openai.responses.create(
-            model="gpt-6.1-sol",
+            model="gpt-6.2-sol",
             reasoning={"effort": "high"},
             input=f"Find any contradiction between the claim and the data.\n"
                   f"Claim: {claim}\nData: {raw_data}",
@@ -274,8 +279,8 @@ class AuditorAgent:
 sequenceDiagram
     participant CE as Claim Extractor
     participant D1 as Debater A<br/>Claude Opus 5.5
-    participant D2 as Debater B<br/>GPT-6.1 Sol
-    participant D3 as Debater C<br/>Gemini 3.8 Flash
+    participant D2 as Debater B<br/>GPT-6.2 Sol
+    participant D3 as Debater C<br/>Gemini 4 Hydrogen
     participant CON as Consensus Logic
     participant OUT as Verification Result
 
@@ -474,21 +479,22 @@ class HumanReviewQueue:
 | امتیاز کیفیت پنل | ۴٫۰ از ۵٫۰ | ۴٫۲ از ۵٫۰ |
 | انطباق مقرراتی | ۱۰۰٪ | ۱۰۰٪ |
 
-### تفکیک هزینه‌ها (تعرفه‌های رسمی نوامبر ۲۰۲۶)
+<a id="cost-breakdown-november-2026-list-prices"></a>
+### تفکیک هزینه‌ها (تعرفه‌های رسمی دسامبر ۲۰۲۶)
 
-این برآورد بر مبنای حدود ۲۰۰ هزار Token محتوای منبع به ازای هر گزارش (یک گزارش 10-K، دو گزارش 10-Q و متن پیاده‌شده یک نشست گزارش درآمد) و حدود ۱۵۰ ادعای استخراج‌شده انجام شده است. قیمت‌گذاری مدل Gemini 3.8 Flash بر اساس تعرفه رسمی ۱ ژانویه ۲۰۲۷ (۱٫۵۰ دلار / ۷٫۵۰ دلار) محاسبه شده است، نه تعرفه معرفی اولیه.
+این برآورد بر مبنای حدود ۲۰۰ هزار Token محتوای منبع به ازای هر گزارش (یک گزارش 10-K، دو گزارش 10-Q و متن پیاده‌شده یک نشست گزارش درآمد) و حدود ۱۵۰ ادعای استخراج‌شده انجام شده است. قیمت رسمی مدل Gemini 4 Hydrogen برابر با ۱٫۵۰ دلار / ۷٫۵۰ دلار است.
 
 | جزء | فرضیه | هزینه | سهم |
 |-----|-------|-------|-----|
-| استخراج (Gemini 3.8 Flash، با k=5) | تعداد ۵ × ۲۰۰ هزار Token ورودی، در مجموع حدود ۷۵ هزار خروجی | ۲٫۰۶ دلار | ۵٪ |
+| استخراج (Gemini 4 Hydrogen، با k=5) | تعداد ۵ × ۲۰۰ هزار Token ورودی، در مجموع حدود ۷۵ هزار خروجی | ۲٫۰۶ دلار | ۵٪ |
 | تحلیل (Claude Opus 5.5، معماری Mixture of Agents) | تعداد ۳ پیشنهاددهنده × ۲۲۰ هزار ورودی به علاوه یک تجمیع‌کننده؛ حدود ۴۸ هزار خروجی شامل فرایند تفکر | ۳٫۷۸ دلار | ۹٪ |
-| ممیزی استدلال (GPT-6.1 Sol، با تلاش بالا) | حدود ۳۰۰ هزار ورودی در فراخوانی‌های به ازای هر ادعا (هر کدام بسیار کمتر از آستانه زمینه طولانی ۲۷۲ هزار Token)، حدود ۵۰ هزار خروجی | ۱٫۱۰ دلار | ۳٪ |
+| ممیزی استدلال (GPT-6.2 Sol، با تلاش بالا) | حدود ۳۰۰ هزار ورودی در فراخوانی‌های به ازای هر ادعا (هر کدام بسیار کمتر از آستانه زمینه طولانی ۲۷۲ هزار Token)، حدود ۵۰ هزار خروجی | ۱٫۱۰ دلار | ۳٪ |
 | راستی‌آزمایی مناظره (۳ خانواده مدل) | تعداد ۱۵۰ ادعا × ۳ مناظره‌کننده × ۲ دور × حدود ۸ هزار ورودی / ۱ هزار خروجی | ۲۹٫۲۵ دلار | ۷۰٪ |
 | بازبینی پنل داوران | تعداد ۳ داور میان‌رده × حدود ۴۰ هزار ورودی / ۲ هزار خروجی | ۰٫۲۸ دلار | ۱٪ |
 | زیرساخت و عملیات برداری | | ۵٫۰۰ دلار | ۱۲٪ |
 | **مجموع** | | **حدود ۴۱ دلار** | ۱۰۰٪ |
 
-*نکته: تولید متن ارزان است؛ هزینه اصلی مربوط به راستی‌آزمایی است. انشعاب مناظره (ادعاها × مناظره‌کنندگان × دورها) حدود ۷۰٪ از هزینه را تشکیل می‌دهد و مدل Opus 5.5 به‌تنهایی ۱۵٫۶۰ دلار از آن را به خود اختصاص می‌دهد. اهرم کنترل هزینه، تعداد ادعاهاست: ادعاهای تکراری را حذف کنید و برای اعدادی که دقیقاً با داده‌های ساختاریافته مرحله اول مطابقت دارند، از مناظره صرف‌نظر کنید. استفاده از کش کردن Prompt (Prompt caching) برای بخش‌های منبع بین دورهای مناظره، هزینه سمت ورودی را بیش از پیش کاهش می‌دهد (کش‌ها به‌صورت اختصاصی برای هر مدل نگهداری می‌شوند، بنابراین هر مناظره‌کننده کش خود را دارد).*
+*نکته: تولید متن ارزان است؛ هزینه اصلی مربوط به راستی‌آزمایی است. انشعاب مناظره (ادعاها × مناظره‌کنندگان × دورها) حدود ۷۰٪ از هزینه را تشکیل می‌دهد و مدل Opus 5.5 به‌تنهایی ۱۵٫۶۰ دلار از آن را به خود اختصاص می‌دهد. اهرم کنترل هزینه، تعداد ادعاهاست: ادعاهای تکراری را حذف کنید، برای اعدادی که دقیقاً با داده‌های ساختاریافته مرحله اول مطابقت دارند از مناظره صرف‌نظر کنید، و استفاده از یک مدل تصمیم‌گیری برای پیش‌غربالگری («آیا این بخش از این ادعا پشتیبانی می‌کند؟») را در نظر بگیرید. یک گذر روی تمام ۱۵۰ ادعا با حدود ۸ هزار Token به ازای هر کدام، با تعرفه ۰٫۱۰ تا ۰٫۱۲۵ دلار به ازای هر ۱ میلیون Token ورودی، حدود ۰٫۱۲ تا ۰٫۱۵ دلار هزینه دارد. اجازه دهید این مرحله تنها تطابق‌های با احتمال بالا را تایید کند، زیرا مدل‌های تصمیم‌گیری در بررسی یک ادعا در برابر متن منبع قابل اعتماد هستند اما بدون آن سهل‌گیرانه عمل می‌کنند؛ تمام موارد دیگر همچنان به مناظره می‌روند. استفاده از کش کردن Prompt (Prompt caching) برای بخش‌های منبع بین دورهای مناظره، هزینه سمت ورودی را بیش از پیش کاهش می‌دهد (کش‌ها به‌صورت اختصاصی برای هر مدل نگهداری می‌شوند، بنابراین هر مناظره‌کننده کش خود را دارد). گذرهای استخراج با k=5 نیز یک پیشوند ۲۰۰ هزار Tokenی مشترک دارند: ابتدا گذر نخست را اجرا کنید و سپس چهار گذر دیگر را؛ اگر هر چهار گذر به کش اصابت کنند، هزینه ورودی استخراج حتی پس از آغاز محاسبه نوشتن در کش Gemini 4 با ضریب ۱٫۲۵ برابر در ۱۲ ژانویه ۲۰۲۷، از ۱٫۵۰ دلار به حدود ۰٫۴۴ دلار کاهش می‌یابد.*
 
 ---
 

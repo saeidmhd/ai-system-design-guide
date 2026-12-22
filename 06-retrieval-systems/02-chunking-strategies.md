@@ -100,7 +100,7 @@
 ### ۳. فرآیند Chunking چیدمان / PDF
 - **استراتژی الف، تجزیه و سپس Chunking**: استفاده از یک تجزیه‌کننده آگاه از چیدمان (Layout-aware parser مانند Docling، MinerU، Cohere Parse، یا یک VLM باز برای تجزیه) که بلوک‌ها را با حفظ ترتیب خوانش تولید می‌کند و جدول‌ها، تصاویر و بخش‌های کناری (Sidebars) را به عنوان عناصر تایپ‌شده مجزا تفکیک می‌نماید. فرآیند Chunking را روی مرزهای این بلوک‌ها انجام دهید تا نمودارها و حاشیه‌ها هرگز با متن بدنه اصلی آمیخته نشوند.
 - **استراتژی ب، صرف‌نظر از Chunking متن**: تصویر هر صفحه را مستقیماً با یک مدل تعامل متاخر (مانند خانواده ColPali) Embed کنید. چیدمان صفحه حفظ می‌شود، چرا که خود صفحه *واحد مبنا* است. به [RAG چندوجهی](12-multimodal-rag.md) مراجعه کنید.
-- **الگوی متمرکز بر Agent**: برای سیستم‌های RAG عامل‌محور (Agentic RAG)، به جای استفاده از Chunkهای از پیش برش‌خورده، به Agent مکان‌یاب‌های بلوکی پایدار (Stable block locators) اختصاص دهید. ابزار MinerU 4.0 (۱۶ سپتامبر ۲۰۲۶) مکان‌یاب‌هایی با فرمت `doc:{id}/tier:{tier}/page:{page}/block:{block}` تولید کرده و اسناد طولانی را به صورت تدریجی می‌خواند (۱۰ صفحه اول به علاوه ادامه متن)؛ بدین ترتیب Agent می‌تواند در سند پیمایش کند و ارجاعات (Citations) به یک بلوک قابل راستی‌آزمایی اشاره خواهند داشت.
+- **الگوی متمرکز بر Agent**: برای سیستم‌های RAG عامل‌محور (Agentic RAG)، به جای استفاده از Chunkهای از پیش برش‌خورده، به Agent مکان‌یاب‌های بلوکی پایدار (Stable block locators) اختصاص دهید. ابزار MinerU 4.x (از ۱۶ سپتامبر ۲۰۲۶) مکان‌یاب‌هایی با فرمت `doc:{id}/tier:{tier}/page:{page}/block:{block}` تولید کرده و اسناد طولانی را به صورت تدریجی می‌خواند (۱۰ صفحه اول به علاوه ادامه متن)؛ بدین ترتیب Agent می‌تواند در سند پیمایش کند و ارجاعات (Citations) به یک بلوک قابل راستی‌آزمایی اشاره خواهند داشت. نسخه 4.4.0 (۸ دسامبر ۲۰۲۶) به‌طور پیش‌فرض صفحات طولانی را نیز تقسیم می‌کند، بنابراین هنگام ارتقا، هرگونه شناسه صفحه یا بلوک ذخیره‌شده را مجدداً بررسی کنید.
 
 ---
 
@@ -128,7 +128,7 @@
 - [Anthropic. «معرفی بازیابی بافتاری» (سپتامبر ۲۰۲۴)](https://www.anthropic.com/news/contextual-retrieval)
 - [گونتر و همکاران. «Late Chunking: Embeddingهای بافتاری Chunk با استفاده از مدل‌های Embedding با بافتار طولانی» (۲۰۲۴)](https://arxiv.org/abs/2409.04701)
 - [Voyage AI. «voyage-context-4» (ژوئن ۲۰۲۶)](https://blog.voyageai.com/2026/06/29/voyage-context-4/)
-- [یادداشت‌های انتشار MinerU 4.0 (سپتامبر ۲۰۲۶)](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.0.0-released)
+- یادداشت‌های انتشار MinerU: [نسخه 4.0 (سپتامبر ۲۰۲۶)](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.0.0-released) و [نسخه 4.4 (دسامبر ۲۰۲۶)](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.0-released)
 - [اسمیت و تروینیکوف. «ارزیابی استراتژی‌های Chunking برای بازیابی» (Chroma، ژوئیه ۲۰۲۴)](https://www.trychroma.com/research/evaluating-chunking)
 - [LangChain. «یکپارچه‌سازی‌های تقسیم‌کننده متن» (مستندات)](https://docs.langchain.com/oss/python/integrations/splitters)
 - [LlamaIndex. «ماژول‌های تجزیه‌کننده گره» (مستندات، تجزیه‌کننده‌های معنایی و سلسله‌مراتبی)](https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/modules/)
